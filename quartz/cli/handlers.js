@@ -526,6 +526,14 @@ export async function handleBuild(argv) {
       // strip baseDir prefix
       req.url = req.url?.slice(argv.baseDir.length)
 
+      if (req.method === "GET" && req.url?.split("?")[0] === "/api/baobeihuijia") {
+        const { onRequestGet } = await import("../../cloud-functions/api/baobeihuijia.js")
+        const response = await onRequestGet()
+        res.writeHead(response.status, Object.fromEntries(response.headers))
+        res.end(await response.text())
+        return
+      }
+
       const serve = async () => {
         const release = await buildMutex.acquire()
         await serveHandler(req, res, {

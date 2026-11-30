@@ -24,6 +24,118 @@ html[lang^="en"] .center > article li {
   hyphens: none;
 }
 
+.not-found-help {
+  container: missing-help / inline-size;
+  margin-block-start: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 5px;
+  background-color: var(--highlight);
+
+  h2 {
+    margin-block: 0;
+  }
+
+  p {
+    margin-block: 0.5rem;
+  }
+}
+
+.not-found-help-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+.missing-child-status:empty {
+  display: none;
+}
+
+.missing-child-grid:not(:empty) {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+
+  @container missing-help (min-width: 24rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @container missing-help (min-width: 35rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.missing-child-photo {
+  width: 100%;
+  height: 9rem;
+  object-fit: contain;
+  margin: 0;
+}
+
+.missing-child-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 0.75rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 5px;
+  background: var(--light);
+
+  h3 {
+    margin: 0;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0 0.5rem;
+  }
+
+  dt {
+    color: var(--darkgray);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .missing-child-source {
+    margin-block-start: auto;
+  }
+}
+
+.missing-child-contact {
+  margin-block-start: 1rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--lightgray);
+
+  h3 {
+    margin-block: 0 0.5rem;
+  }
+}
+
+.missing-child-phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
 // Keep the Mizuki accent local to the Yana name explanation.
 article .yana-accent strong {
   color: #ee88b1;

@@ -1,15 +1,75 @@
 import { i18n } from "../../i18n"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
+// @ts-expect-error Quartz's bundler imports inline scripts as browser-ready strings.
+import missingChildScript from "../scripts/missing-child.inline"
 
-const NotFound: QuartzComponent = ({ cfg, ctx }: QuartzComponentProps) => {
-  const url = new URL(`https://${cfg.baseUrl ?? "example.com"}`)
-  const baseDir = ctx.argv.serve ? "/" : url.pathname
+const NotFound: QuartzComponent = ({ cfg }: QuartzComponentProps) => {
+  const { error } = i18n(cfg.locale).pages
+  const zh = cfg.locale?.startsWith("zh")
 
   return (
     <article class="popover-hint">
       <h1>404</h1>
-      <p>{i18n(cfg.locale).pages.error.notFound}</p>
-      <a href={baseDir}>{i18n(cfg.locale).pages.error.home}</a>
+      <p>{error.notFound}</p>
+      <a class="internal" href="./">
+        {error.home}
+      </a>
+      <section class="not-found-help" aria-labelledby="not-found-help-title">
+        <h2 id="not-found-help-title">{zh ? "宝贝回家" : "Baby Come Home"}</h2>
+        <p
+          class="missing-child-status"
+          role="status"
+          data-loading={zh ? "正在获取寻亲信息…" : "Loading missing child notices…"}
+          data-unavailable={
+            zh
+              ? "暂时无法读取寻亲卡片，请查看官方名单。"
+              : "Notices unavailable. Please visit the official list."
+          }
+        />
+        <div class="missing-child-grid" />
+        <template class="missing-child-template">
+          <article class="missing-child-card">
+            <img class="missing-child-photo" alt="" referrerpolicy="no-referrer" decoding="async" />
+            <h3 class="missing-child-name" />
+            <dl>
+              <div class="missing-child-date">
+                <dt>{zh ? "失踪时间" : "Date missing"}</dt>
+                <dd />
+              </div>
+              <div class="missing-child-location">
+                <dt>{zh ? "失踪地点" : "Missing from"}</dt>
+                <dd />
+              </div>
+              <div class="missing-child-registration">
+                <dt>{zh ? "登记日期" : "Registered"}</dt>
+                <dd />
+              </div>
+            </dl>
+            <a class="missing-child-source" rel="noreferrer">
+              {zh ? "查看官方原文" : "View the official notice"}
+            </a>
+          </article>
+        </template>
+        <div class="missing-child-contact">
+          <h3>{zh ? "联系宝贝回家" : "Contact Baby Come Home"}</h3>
+          <ul class="missing-child-phones">
+            <li>
+              {zh ? "工作日" : "Weekdays"} <a href="tel:+864353338090">0435-3338090</a>
+            </li>
+            <li>
+              {zh ? "节假日" : "Holidays"} <a href="tel:+8613039194000">13039194000</a>
+            </li>
+          </ul>
+          <div class="not-found-help-links">
+            <a href="https://baobeihuijia.com/bbhj/channels/3.html" rel="noreferrer">
+              {zh ? "查看官方名单" : "View the official list"}
+            </a>
+            <a href="https://reg.baobeihuijia.com/report/index.html" rel="noreferrer">
+              {zh ? "提供线索" : "Report a tip"}
+            </a>
+          </div>
+        </div>
+      </section>
       <script
         dangerouslySetInnerHTML={{
           __html: `
@@ -50,5 +110,7 @@ const NotFound: QuartzComponent = ({ cfg, ctx }: QuartzComponentProps) => {
     </article>
   )
 }
+
+NotFound.afterDOMLoaded = missingChildScript
 
 export default (() => NotFound) satisfies QuartzComponentConstructor

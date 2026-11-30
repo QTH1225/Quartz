@@ -348,10 +348,14 @@ layout:
       gap: 0.5rem
   byPageType:
     "404":
+      template: default
+      exclude:
+        - reader-mode
+        - site-stats
       positions:
         beforeBody: []
-        left: []
         right: []
+        afterBody: []
     content: {}
     folder:
       exclude:

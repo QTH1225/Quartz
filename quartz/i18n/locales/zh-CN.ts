@@ -67,7 +67,7 @@ export default {
     },
     error: {
       title: "无法找到",
-      notFound: "私有笔记或笔记不存在。",
+      notFound: "这个页面走丢了，但希望现实中的宝贝都能找到回家的路。",
       home: "返回首页",
     },
     folderContent: {
