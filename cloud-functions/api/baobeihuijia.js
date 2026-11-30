@@ -1,18 +1,24 @@
 import { fromHtml } from "hast-util-from-html"
+import {
+  maxSnapshotAge,
+  noticeStore,
+  preferredPoolSize,
+  readStoredSnapshot,
+  refreshStoredSnapshot,
+} from "../baobeihuijia-storage.js"
 
 const source = new URL("https://baobeihuijia.com/bbhj/channels/3.html")
 const noticeLimit = 50
 const candidateLimit = 64
 const detailConcurrency = 8
 const minimumPoolSize = 18
-const preferredPoolSize = 36
 const cacheSeconds = 300
 const retrySeconds = 60
-const maxFallbackAge = 48 * 60 * 60 * 1000
 const incomplete =
   /^(?:无(?:名(?:氏)?|资料|信息)?|未知|不详|不明|未填写|未取名|未公开|暂缺|暂无|没有|不知道|不清楚|某|孩子|宝宝|[男女](?:孩|婴)|[?？—–-]+)$/u
 let cachedPool
 let pendingPool
+let pendingStoredRefresh
 
 function hasClass(node, className) {
   return node?.type === "element" && node.properties.className?.includes(className)
@@ -170,7 +176,48 @@ export async function collectMissingChildNotices() {
   return inspected.filter(Boolean).slice(0, noticeLimit)
 }
 
-async function refreshPool() {
+async function photoAvailable(notice, signal) {
+  try {
+    const response = await fetch(notice.photo, {
+      method: "HEAD",
+      redirect: "error",
+      signal: AbortSignal.any([signal, AbortSignal.timeout(3500)]),
+    })
+    return response.ok && response.headers.get("Content-Type")?.startsWith("image/")
+  } catch {
+    return false
+  }
+}
+
+export async function collectVerifiedMissingChildNotices() {
+  const candidates = await collectMissingChildNotices()
+  const signal = AbortSignal.timeout(9000)
+  const notices = []
+  for (let start = 0; start < candidates.length && !signal.aborted; start += detailConcurrency) {
+    const batch = candidates.slice(start, start + detailConcurrency)
+    const available = await Promise.all(batch.map((notice) => photoAvailable(notice, signal)))
+    notices.push(...batch.filter((_, index) => available[index]))
+  }
+  return notices
+}
+
+async function refreshPool(context) {
+  if (context?.request) {
+    try {
+      const stored = await readStoredSnapshot(noticeStore())
+      if (stored) {
+        const expires = Math.min(
+          Date.now() + cacheSeconds * 1000,
+          stored.verifiedAt + maxSnapshotAge,
+        )
+        cachedPool = { ...stored, expires, source: "scheduled" }
+        return
+      }
+    } catch {
+      // The live source also works if project storage is temporarily unavailable.
+    }
+  }
+
   let notices = []
   try {
     notices = await collectMissingChildNotices()
@@ -179,7 +226,7 @@ async function refreshPool() {
   }
 
   const now = Date.now()
-  const previousExpires = (cachedPool?.verifiedAt ?? 0) + maxFallbackAge
+  const previousExpires = (cachedPool?.verifiedAt ?? 0) + maxSnapshotAge
   if (
     cachedPool &&
     previousExpires > now &&
@@ -194,20 +241,20 @@ async function refreshPool() {
   }
 
   const ttl = notices.length >= preferredPoolSize ? cacheSeconds : retrySeconds
-  cachedPool = { notices, verifiedAt: now, expires: now + ttl * 1000 }
+  cachedPool = { notices, verifiedAt: now, expires: now + ttl * 1000, source: "live" }
 }
 
-export async function onRequestGet() {
+export async function onRequestGet(context) {
   try {
     if (!cachedPool || cachedPool.expires <= Date.now()) {
-      pendingPool ??= refreshPool().finally(() => {
+      pendingPool ??= refreshPool(context).finally(() => {
         pendingPool = undefined
       })
       await pendingPool
     }
     const maxAge = Math.max(0, Math.floor((cachedPool.expires - Date.now()) / 1000))
     return Response.json(
-      { notices: cachedPool.notices },
+      { notices: cachedPool.notices, verifiedAt: cachedPool.verifiedAt, source: cachedPool.source },
       {
         headers: { "Cache-Control": `public, max-age=${maxAge}, s-maxage=${maxAge}` },
       },
@@ -217,5 +264,22 @@ export async function onRequestGet() {
       { error: "notice_unavailable" },
       { status: 502, headers: { "Cache-Control": "no-store" } },
     )
+  }
+}
+
+export async function onRequestPost() {
+  const headers = { "Cache-Control": "no-store" }
+  try {
+    pendingStoredRefresh ??= refreshStoredSnapshot(
+      noticeStore(),
+      collectVerifiedMissingChildNotices,
+    ).finally(() => {
+      pendingStoredRefresh = undefined
+    })
+    const result = await pendingStoredRefresh
+    if (result.state === "refreshed" && cachedPool) cachedPool.expires = 0
+    return Response.json(result, { status: result.state === "insufficient" ? 502 : 200, headers })
+  } catch {
+    return Response.json({ state: "refresh_unavailable" }, { status: 503, headers })
   }
 }

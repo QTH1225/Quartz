@@ -1,5 +1,21 @@
 {
   "buildCommand": "npm run build && node quartz/scripts/prepare-404-notices.mjs",
+  "schedules": [
+    {
+      "name": "refresh-missing-child-notices",
+      "cron": "46 14 * * *",
+      "timezone": "Asia/Shanghai",
+      "method": "POST",
+      "path": "/api/baobeihuijia"
+    },
+    {
+      "name": "retry-missing-child-notices",
+      "cron": "46 2 * * *",
+      "timezone": "Asia/Shanghai",
+      "method": "POST",
+      "path": "/api/baobeihuijia"
+    }
+  ],
   "redirects": [
     { "source": "/02engineering", "destination": "/02research/", "statusCode": 301 },
     { "source": "/02engineering/", "destination": "/02research/", "statusCode": 301 },

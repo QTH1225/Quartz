@@ -1,32 +1,11 @@
 import { mkdir, writeFile } from "node:fs/promises"
 import { join } from "node:path"
-import { collectMissingChildNotices } from "../../cloud-functions/api/baobeihuijia.js"
+import { collectVerifiedMissingChildNotices } from "../../cloud-functions/api/baobeihuijia.js"
 
 const staticDirectory = join(process.argv[2] ?? "public", "static")
 
-async function photoAvailable(notice) {
-  try {
-    const response = await fetch(notice.photo, {
-      method: "HEAD",
-      redirect: "error",
-      signal: AbortSignal.timeout(3500),
-    })
-    return response.ok && response.headers.get("Content-Type")?.startsWith("image/")
-  } catch {
-    return false
-  }
-}
-
 try {
-  const candidates = await collectMissingChildNotices()
-  const notices = []
-  const batchSize = 8
-  for (let start = 0; start < candidates.length; start += batchSize) {
-    const batch = candidates.slice(start, start + batchSize)
-    const available = await Promise.all(batch.map(photoAvailable))
-    notices.push(...batch.filter((_, index) => available[index]))
-  }
-
+  const notices = await collectVerifiedMissingChildNotices()
   if (notices.length < 18) throw new Error(`Only ${notices.length} verified photos available`)
   await mkdir(staticDirectory, { recursive: true })
   await writeFile(
