@@ -107,9 +107,7 @@ function installSiteStats(pagePath) {
       ? widget.dataset.permissionText
       : errors.includes("unavailable")
         ? widget.dataset.errorText
-        : errors.includes("missing")
-          ? widget.dataset.missingText
-          : ""
+        : ""
     widget.querySelector(".site-stats-status").textContent = [
       preview ? widget.dataset.previewText : "",
       message,
@@ -160,7 +158,7 @@ function installSiteStats(pagePath) {
               { method: "GET", credentials: "omit", signal: requestController.signal },
             )
             if (response.status === 403) return { error: "permission" }
-            if (response.status === 404) return { error: "missing" }
+            if (response.status === 404 && key !== "TOTAL") return { value: null }
             if (!response.ok) throw new Error("Counter request failed")
             const result = await response.json()
             // Official JSON formats numbers with thousands separators.
@@ -222,9 +220,6 @@ export function SiteStats() {
       "data-permission-text": zh
         ? "请在 GoatCounter 开启公开计数。"
         : "Enable public visitor counters in GoatCounter.",
-      "data-missing-text": zh
-        ? "尚无公开计数，新页面可能需要等待数据更新。"
-        : "No public count yet; new pages may need time to update.",
       children: [
         jsx("div", {
           class: "site-stats-header",

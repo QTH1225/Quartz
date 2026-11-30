@@ -30,7 +30,6 @@ function widget() {
       previewText: "预览不记录访问",
       errorText: "统计暂不可用",
       permissionText: "请开启公开计数",
-      missingText: "尚无公开计数",
     },
     querySelector: (selector) =>
       selector === ".site-stats-status"
@@ -231,18 +230,20 @@ test("www/apex share site counts; local/preview only read and never collect", as
     assert.equal(b.visits.length, 0)
   }
 })
-test("network/invalid/timeout/403 keep placeholders and permit read-only retry", async () => {
-  for (const error of ["network", "invalid", "timeout", "403"]) {
+test("counter failures keep placeholders and permit read-only retry", async () => {
+  for (const error of ["network", "invalid", "timeout", "403", "404", "500"]) {
     const b = browser()
     const task = b.event("nav")
     if (error === "timeout") {
       ;[...b.timers.values()][0]()
       assert.ok(b.requests[0].options.signal.aborted)
     }
-    for (const request of b.requests) {
+    for (const [index, request] of b.requests.entries()) {
       if (error === "invalid") respond(request, "12,<img>")
       else if (error === "403") respond(request, "", 403)
-      else request.reject(new Error(error))
+      else if (error === "404" || error === "500") {
+        respond(request, "", index === 0 ? Number(error) : 404)
+      } else request.reject(new Error(error))
     }
     await task
     assert.equal(
@@ -259,7 +260,7 @@ test("network/invalid/timeout/403 keep placeholders and permit read-only retry",
     assert.equal(b.timers.size, 0)
   }
 })
-test("missing page retains site total without a fake zero", async () => {
+test("missing page retains site total and hides the status and retry", async () => {
   const b = browser(),
     task = b.event("nav")
   respond(b.requests[0], "25")
@@ -267,7 +268,8 @@ test("missing page retains site total without a fake zero", async () => {
   await task
   assert.equal(b.state.widget.elements.goatcounter_site_count.textContent, "25")
   assert.equal(b.state.widget.elements.goatcounter_page_count.textContent, "—")
-  assert.equal(b.state.widget.status.textContent, "尚无公开计数")
+  assert.equal(b.state.widget.status.textContent, "")
+  assert.equal(b.state.widget.retry.hidden, true)
 })
 test("tracker load/nav race records once; installation, hash, query and render do not duplicate", async () => {
   for (const loadFirst of [true, false]) {

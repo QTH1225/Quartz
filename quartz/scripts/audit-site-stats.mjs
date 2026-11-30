@@ -27,6 +27,13 @@ function hasClass(node, value) {
 for (const page of pages) {
   const html = fs.readFileSync(path.join(root, page), "utf8")
   const nodes = elements(fromHtml(html))
+  const isRedirect = nodes.some(
+    (node) =>
+      node.tagName === "meta" &&
+      String(node.properties.httpEquiv ?? "").toLowerCase() === "refresh" &&
+      /^0;\s*url=/i.test(node.properties.content ?? ""),
+  )
+  if (isRedirect) continue
   const widgets = nodes.filter((node) => hasClass(node, "site-stats"))
   if (page.endsWith("404.html")) {
     if (widgets.length) errors.push(`${page}：404 页面不应有侧栏统计`)
