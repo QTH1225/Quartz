@@ -191,14 +191,20 @@ async function photoAvailable(notice, signal) {
 
 export async function collectVerifiedMissingChildNotices() {
   const candidates = await collectMissingChildNotices()
-  const signal = AbortSignal.timeout(9000)
-  const notices = []
-  for (let start = 0; start < candidates.length && !signal.aborted; start += detailConcurrency) {
-    const batch = candidates.slice(start, start + detailConcurrency)
-    const available = await Promise.all(batch.map((notice) => photoAvailable(notice, signal)))
-    notices.push(...batch.filter((_, index) => available[index]))
-  }
-  return notices
+  const signal = AbortSignal.timeout(18000)
+  const available = []
+  await Promise.all(
+    Array.from({ length: Math.min(detailConcurrency, candidates.length) }, async (_, slot) => {
+      for (
+        let index = slot;
+        index < candidates.length && !signal.aborted;
+        index += detailConcurrency
+      ) {
+        available[index] = await photoAvailable(candidates[index], signal)
+      }
+    }),
+  )
+  return candidates.filter((_, index) => available[index])
 }
 
 async function refreshPool(context) {

@@ -1,16 +1,19 @@
 {
   "buildCommand": "npm run build && node quartz/scripts/prepare-404-notices.mjs",
+  "cloudFunctions": {
+    "nodejs": { "maxDuration": 45 }
+  },
   "schedules": [
     {
       "name": "refresh-missing-child-notices",
-      "cron": "46 14 * * *",
+      "cron": "56 14 * * *",
       "timezone": "Asia/Shanghai",
       "method": "POST",
       "path": "/api/baobeihuijia"
     },
     {
       "name": "retry-missing-child-notices",
-      "cron": "46 2 * * *",
+      "cron": "56 2 * * *",
       "timezone": "Asia/Shanghai",
       "method": "POST",
       "path": "/api/baobeihuijia"
