@@ -45,7 +45,17 @@ export default (() => {
       <head>
         <title>{title}</title>
         <meta charSet="utf-8" />
-        {isNotFound && <base href={`${baseDir.replace(/\/$/, "")}/`} />}
+        {isNotFound && (
+          <>
+            <base href={`${baseDir.replace(/\/$/, "")}/`} />
+            <link
+              rel="preload"
+              as="fetch"
+              href={joinSegments(baseDir, "api/baobeihuijia?view=photos")}
+              crossOrigin="anonymous"
+            />
+          </>
+        )}
         {coreStylesheet && <link rel="preload" href={coreStylesheet} as="style" />}
         {coreScript && coreScript.contentType === "external" && (
           <link rel="preload" href={coreScript.src} as="script" />
