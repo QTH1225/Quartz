@@ -8,10 +8,6 @@ published: 2025-12-12
 tags:
   - 开源项目
   - LaTeX
-aliases:
-  - 05tools/mcm-template
-  - 01code/mcm-template
-commentPath: /posts/latex-mcm-template
 ---
 
 
