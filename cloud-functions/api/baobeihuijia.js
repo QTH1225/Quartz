@@ -3,8 +3,12 @@ import { fromHtml } from "hast-util-from-html"
 const source = new URL("https://baobeihuijia.com/bbhj/channels/3.html")
 const noticeLimit = 50
 const candidateLimit = 64
-const detailConcurrency = 6
+const detailConcurrency = 8
+const minimumPoolSize = 18
+const preferredPoolSize = 36
 const cacheSeconds = 300
+const retrySeconds = 60
+const maxFallbackAge = 48 * 60 * 60 * 1000
 const incomplete =
   /^(?:无(?:名(?:氏)?|资料|信息)?|未知|不详|不明|未填写|未取名|未公开|暂缺|暂无|没有|不知道|不清楚|某|孩子|宝宝|[男女](?:孩|婴)|[?？—–-]+)$/u
 let cachedPool
@@ -48,7 +52,11 @@ function isFullDate(value) {
 }
 
 async function readPage(url, signal) {
-  const response = await fetch(url, { headers: { Accept: "text/html" }, redirect: "error", signal })
+  const response = await fetch(url, {
+    headers: { Accept: "text/html" },
+    redirect: "error",
+    signal: AbortSignal.any([signal, AbortSignal.timeout(4500)]),
+  })
   if (!response.ok) throw new Error("Missing child notice source unavailable")
   return fromHtml(await response.text())
 }
@@ -143,8 +151,8 @@ async function addDetails(notice, signal) {
   return null
 }
 
-async function refreshPool() {
-  const signal = AbortSignal.timeout(6500)
+export async function collectMissingChildNotices() {
+  const signal = AbortSignal.timeout(14500)
   const candidates = await readCandidates(signal)
   const inspected = []
 
@@ -159,10 +167,34 @@ async function refreshPool() {
       }
     }),
   )
-  const notices = inspected.filter(Boolean).slice(0, noticeLimit)
-  if (!notices.length) throw new Error("No complete missing child notices with photos found")
-  cachedPool = { notices, expires: Date.now() + cacheSeconds * 1000 }
-  return cachedPool
+  return inspected.filter(Boolean).slice(0, noticeLimit)
+}
+
+async function refreshPool() {
+  let notices = []
+  try {
+    notices = await collectMissingChildNotices()
+  } catch {
+    // An unavailable official listing is handled like an incomplete refresh.
+  }
+
+  const now = Date.now()
+  const previousExpires = (cachedPool?.verifiedAt ?? 0) + maxFallbackAge
+  if (
+    cachedPool &&
+    previousExpires > now &&
+    cachedPool.notices.length > notices.length &&
+    notices.length < preferredPoolSize
+  ) {
+    cachedPool.expires = Math.min(previousExpires, now + retrySeconds * 1000)
+    return
+  }
+  if (notices.length < minimumPoolSize) {
+    throw new Error("Too few complete missing child notices with photos")
+  }
+
+  const ttl = notices.length >= preferredPoolSize ? cacheSeconds : retrySeconds
+  cachedPool = { notices, verifiedAt: now, expires: now + ttl * 1000 }
 }
 
 export async function onRequestGet() {

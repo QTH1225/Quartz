@@ -1,4 +1,5 @@
 {
+  "buildCommand": "npm run build && node quartz/scripts/prepare-404-notices.mjs",
   "redirects": [
     { "source": "/02engineering", "destination": "/02research/", "statusCode": 301 },
     { "source": "/02engineering/", "destination": "/02research/", "statusCode": 301 },

@@ -51,8 +51,9 @@ export default (() => {
             <link
               rel="preload"
               as="fetch"
-              href={joinSegments(baseDir, "api/baobeihuijia?view=photos")}
+              href={joinSegments(baseDir, "api/baobeihuijia?view=photos-v2")}
               crossOrigin="anonymous"
+              data-persist="true"
             />
           </>
         )}
