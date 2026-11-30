@@ -23,5 +23,6 @@ tags:
 | 项目名称                                                                   | 角色   | 主要工作                              |
 | :--------------------------------------------------------------------- | :--- | :-------------------------------- |
 | [LaTeX-in-ICM&MCM](https://github.com/QTH1225/LaTeX-in-ICM-MCM)        | 开发者  | 开发了美国大学生数学建模竞赛的模板<br>汇总了大量数学建模资料。 |
+| [WordGit](https://github.com/QTH1225/WordGit)                          | 开发者  | 开发了一个word的版本控制、返稿合并以及在线协作插件       |
 | [CVBlog](https://github.com/QTH1225/CVBlog)                            | 开发者  | 开发了一个简历式的极简风博客                    |
 | [北京大学计算机基础能力手册](https://github.com/ZangXuanyi/getting-started-handout) | 参与作者 | 主要进行了一些内容的撰写<br>修正以及补充了相关内容       |
