@@ -22,10 +22,10 @@ tags:
 
 | 项目名称 | 角色 | 主要工作 |
 | :-- | :-- | :-- |
-| [WordGit](https://github.com/QTH1225/WordGit)（[[github-wordgit|站内介绍]]） | 开发者 | 开发了一个 Word 与 WPS 文字的版本控制、返稿合并及在线协作插件 |
-| [LaTeX-in-ICM&MCM](https://github.com/QTH1225/LaTeX-in-ICM-MCM)（[[github-latex-in-icm-mcm|站内介绍]]） | 开发者 | 开发了美国大学生数学建模竞赛的 LaTeX 模板，汇总了大量数学建模资料 |
-| [CVBlog](https://github.com/QTH1225/CVBlog)（[[github-cvblog|站内介绍]]） | 开发者 | 开发了一个以简历为首页的极简风静态博客 |
-| [Research-Diary-Template](https://github.com/QTH1225/Research-Diary-Template)（[[github-research-diary-template|站内介绍]]） | 开发者 | 改进并适配中文排版的按周记录科研日记 LaTeX 模板 |
+| [WordGit](https://github.com/QTH1225/WordGit)（[站内介绍](../01Code/github-wordgit.md)） | 开发者 | 开发了一个 Word 与 WPS 文字的版本控制、返稿合并及在线协作插件 |
+| [LaTeX-in-ICM&MCM](https://github.com/QTH1225/LaTeX-in-ICM-MCM)（[站内介绍](../01Code/github-latex-in-icm-mcm.md)） | 开发者 | 开发了美国大学生数学建模竞赛的 LaTeX 模板，汇总了大量数学建模资料 |
+| [CVBlog](https://github.com/QTH1225/CVBlog)（[站内介绍](../01Code/github-cvblog.md)） | 开发者 | 开发了一个以简历为首页的极简风静态博客 |
+| [Research-Diary-Template](https://github.com/QTH1225/Research-Diary-Template)（[站内介绍](../01Code/github-research-diary-template.md)） | 开发者 | 改进并适配中文排版的按周记录科研日记 LaTeX 模板 |
 | [北京大学计算机基础能力手册](https://github.com/ZangXuanyi/getting-started-handout) | 参与作者 | 主要进行了一些内容的撰写、修正以及补充了相关内容 |
 
 更多教育经历与荣誉记录见 [[MyCV|个人简历]] 和 [[Awards|荣誉奖励]]。
