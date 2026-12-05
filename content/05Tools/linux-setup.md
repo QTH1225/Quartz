@@ -12,36 +12,44 @@ tags:
 
 ## Linux的双系统安装
 ### 引导模式查看
-在安装时，ubuntu必须使用与windows相同的引导模式，右键菜单-运行，输msinfo32，查看其中bios模式是否为uefi，
+在安装时，Ubuntu 必须使用与 Windows 相同的引导模式：右键开始菜单 → 运行，输入 `msinfo32`，查看其中的“BIOS 模式”是否为 `UEFI`。
+
 ### 磁盘分区格式查看
-右键菜单-磁盘管理，找到windows所在的磁盘（一般是c盘所在的磁盘，对应左侧的磁盘0或者磁盘1），右键选择属性-卷，查看磁盘分区格式是否为gpt格式，如果为mbr格式，建议转换为gpt。
+右键开始菜单 → 磁盘管理，找到 Windows 所在的磁盘（一般是 C 盘所在的磁盘，对应左侧的磁盘 0 或磁盘 1），右键选择“属性 → 卷”，查看磁盘分区形式是否为 `GPT`。如果为 `MBR`，建议先备份数据后再转换为 `GPT`。
 
-这样uefi+gpt的分区格式可以多个系统共享引导分区，同时重装系统时不会影响另一个系统的引导
+采用 `UEFI + GPT` 的分区格式可以让多个系统共享 EFI 引导分区，重装其中一个系统时也不容易破坏另一个系统的引导。
 
-### 下载ubuntu光盘映像文件
-可以使用国内源进行下载自己需要的版本，其中标有server的不带图形桌面的。注意这里下载的是光盘映像文件iso而不是压缩包文件zip。
+### 下载 Ubuntu 光盘映像文件
+可以使用国内镜像源下载自己需要的版本（注意区分桌面版与无图形界面的 `Server` 版），下载的是 `.iso` 光盘映像文件而不是 `.zip` 压缩包。
 
-### 制作ubuntu安装盘
-制作安装盘需要一个较大容量的u盘，并且有一定几率损坏。所以为了保险可以使用大厂的u盘，并务必在制作安装盘前备份u盘中的所有文件。
+### 制作 Ubuntu 安装盘
+制作安装盘需要一个容量足够的 U 盘，且制作过程会格式化整个 U 盘，务必先备份 U 盘中的所有文件。
 
-首先下载制作安装盘的所有工具，这里使用ventoy。下载后进行解压到文件夹。插入你所使用的u盘，打开ventoy2disk.exe开始制作启动盘。在设备中可以选择你所插入的u盘。此时注意磁盘格式为mbr，此时需要切换到与win一样的gpt格式，可以点击配置选项-分区类型选择gpt格式。最后确定设备类型与分区类型后进行安装。安装会将磁盘格式化，所以务必提前备份所有资料（再次提醒）。等待安装完成后，u盘名称会变为ventoy。此时将iso文件拷贝进去。
+这里推荐使用 [Ventoy](https://www.ventoy.net/)：下载解压后插入 U 盘，运行 `Ventoy2Disk.exe`，选中目标 U 盘；在“配置选项 → 分区类型”中切换为与 Windows 一致的 `GPT` 格式，确认设备无误后点击安装。等待完成后，U 盘卷标会变为 `Ventoy`，直接把下载好的 `.iso` 文件复制进去即可。
 
-### 关闭bitlocker
-右键开始-磁盘管理，如果在分区信息中显示（bitlocker已加密）等字样，此时需要进行此操作。如果需要48位密码可以在win账户的recovery keys进行查看。这里取消加密的操作是搜索栏中搜索设备加密设置，关闭设备加密。然后等待一大会儿直到解密完成。再次进入磁盘管理器进行查看可以发现（bitlocker已加密）字样已经消失。
+### 关闭 BitLocker
+右键开始菜单 → 磁盘管理，如果分区信息中显示“BitLocker 已加密”，安装双系统前应先关闭加密（如需 48 位恢复密钥可在微软账户的 Recovery Keys 中查看）。在 Windows 设置中搜索“设备加密设置”并关闭设备加密，等待解密完成后再到磁盘管理确认加密字样消失。
 
 ### 关闭独显直连
+部分游戏本（尤其是 NVIDIA 独显机型）在 BIOS 或品牌控制软件（如联想拯救者电脑管家）中默认开启“独显直连”时，Ubuntu Live 环境可能会因为缺少闭源显卡驱动而出现黑屏或花屏。建议在安装前先切换为**混合输出（Hybrid / MSHybrid）**模式，待系统安装完成并装好专有驱动后再按需切回。
 
-### 压缩windows分区
-右键开始-磁盘分区，然后挑选一个大空间的分区分给ubuntu，右键压缩卷并输入压缩空间量。如果可用空间与可压缩空间量差距较大，这是因为磁盘中存在大量文件碎片，此时可以使用diskgenius进行分区操作。点击压缩后会出现未分配空间
+### 压缩 Windows 分区
+右键开始菜单 → 磁盘管理，挑选一块剩余空间较大的分区，右键选择“压缩卷”并输入要划给 Ubuntu 的空间大小。如果“可用压缩空间”明显小于实际剩余空间，通常是不可移动文件或碎片导致的，可先清理休眠/分页文件或使用 DiskGenius 调整分区。压缩完成后会出现一段“未分配”空间。
 
-### bios设置
-重启计算机，进入bios启动界面（看到to interrupt normal setup，press enter，后按下enter，接下来按照提示或者上网查bios启动快捷键，进入bios设置。首先关闭secure boot，根据不同的电脑可能在不同的位置，以联想为例，在security菜单中，secure boot选项下进行关闭。部分电脑需要关闭intel rst，即将bios中的sata磁盘管理模式设置为achi即可。最后设置改变引导顺序，直接进入u盘的引导，在startup-boot选项下将对应的u盘引导项拖到第一位。如果没有显示可以换一台电脑或者更换u盘再次尝试。然后点击右下角save and edit进行保存退出。
+### BIOS 设置
+重启计算机进入 BIOS（例如屏幕提示 `To interrupt normal startup, press Enter` 时按 `Enter`，不同品牌快捷键不同，可按机型查询）：
+1. 关闭 `Secure Boot`（以联想为例，在 `Security` 菜单下关闭）；
+2. 若硬盘控制器开启了 `Intel RST / VMD`，部分机型需将 SATA 模式切换为 `AHCI`（修改前建议先确认 Windows 已配置安全模式引导，避免切回 Windows 蓝屏）；
+3. 在 `Startup / Boot` 菜单中将 Ventoy U 盘拖至第一启动项（若未识别可更换 USB 接口或 U 盘重试），最后选择 `Save and Exit` 保存退出。
 
-### u盘启动
-重新启动后，可以看到ventoy下的光盘映像文件（当然ventoy盘下面有多个win或者ubuntu版本也是可以的），选择需要安装的版本，按enter确认。选择boot in normal mode，然后选择try or install ubuntu。然后就可以进入ubuntu的安装页面了。如果直接跳回windows，则需要检查bios中的引导顺序，或者更换rufus、imgburn等软件重新制作安装盘。
+### U 盘启动
+重启后会进入 Ventoy 菜单并列出 U 盘里的 `.iso` 镜像（可以同时放多个 Windows 或 Linux 镜像）。选中 Ubuntu 镜像按 `Enter`，依次选择 `Boot in normal mode` 与 `Try or Install Ubuntu` 进入安装界面。如果直接跳回了 Windows，需回 BIOS 检查启动顺序，或改用 Rufus 重新制作启动盘。
 
-### 安装ubuntu
-首先将语言改为中文简体，然后安装ubuntu，键盘布局保持默认。可以取消ubuntu下载更新选项，然后可以选择为图形或无线硬件，以及其它媒体格式安装第三方软件。然后选择安装类型-其他选项，跳过以ventoy开头的设备，找到空闲且大小与前面分出的差不多大小的分区选择，点击左下角的+，挂载点选择根挂载点。然后为引导其安装位置，找到windows的efi分区，即已装系统显示windows boot manager的分区。点击现在安装。然后进行时区的选择以及用户名、计算机名以及密码的设置即可
+### 安装 Ubuntu
+1. 将语言选择为简体中文，键盘布局保持默认；
+2. 安装选项中可按需取消“安装 Ubuntu 时下载更新”以加快进度，并勾选“为图形或无线硬件以及其它媒体格式安装第三方软件”；
+3. 安装类型选择“其他选项（手动分区）”，跳过 Ventoy U 盘设备，找到前面腾出的空闲分区，点击 `+` 创建根挂载点 `/`（如需独立家目录可再分 `/home`）；
+4. 将“安装启动引导器的设备”指向 Windows 原有的 EFI 分区（通常标注为 `Windows Boot Manager` 所在分区），最后点击“现在安装”，完成时区、用户名与密码设置即可。
 
 
 
@@ -57,18 +65,17 @@ tags:
 ### 备份Backup
 这个可以直接使用ubuntu自带的备份或下载timeshift进行系统备份。备份时需要注意是否备份了个人文件，还是仅备份系统文件。
 
-### rime输入法
-由于ubuntu 24.04自带的是ibus输入法，所以可以将rime输入法安装在`rime`文件夹下，在下载后，我们会在文件夹中发现这四个文件夹
-```
+### Rime 输入法
+由于 Ubuntu 24.04 默认使用 IBus 框架，安装 `ibus-rime` 后可在用户配置目录 `~/.config/ibus/rime/` 下看到类似以下文件结构（方案选择与双拼配置另见 [[rime-input|小狼毫输入法配置]]）：
+```text
 rime/
-|_build/
-
-|_luna_pinyin.userdb
-|_user.yaml
-|_installation.yaml
+├── build/
+├── luna_pinyin.userdb/
+├── user.yaml
+└── installation.yaml
 ```
-一般的大厂输入法候选词都是横向，我们的rime万象刚开始配置的时候是纵向，可能会感到不习惯。可以在`/home/tianhao/.config/ibus/rime/build/ibus_rime.yaml`中更改成如下配置后重新部署。
-```
+常见的商业输入法候选框默认是横向排布，而 Rime 刚配置好时可能是纵向排布。可以在 `~/.config/ibus/rime/ibus_rime.custom.yaml`（或在构建配置 `ibus_rime.yaml` 中）配置为横向显示后重新部署：
+```yaml
 style:
   cursor_type: insert
   horizontal: true
@@ -99,7 +106,7 @@ if you run it with the --appimage-extract option.
 See 
 for more information
 ```
-按照使用如下命令对缺失的包进行安装（在 **Ubuntu (>= 24.04)** 上通过如下命令进行安装）
+在 **Ubuntu 24.04 及以上** 可以使用如下命令安装缺失的 FUSE 依赖：
 ```bash
 sudo add-apt-repository universe
 sudo apt install libfuse2t64
@@ -108,6 +115,23 @@ sudo apt install libfuse2t64
 ```bash
 [33527:1105/213855.071123:FATAL:setuid_sandbox_host.cc(163)] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. You need to make sure that /tmp/.mount_listenUrdcN5/chrome-sandbox is owned by root and has mode 4755.
 ```
-查阅后可以通过`./listen1_2.33.0_linux_x86_64.AppImage --no-sandbox`解除沙箱限制，然后可以通过双击运行应用。但是比较遗憾，#1372中提到v2.33.0目前没有办法进行网易云登录。所以博主尝试YesPlayMusic项目，但是出现了#2270中的错误且有封号的风险。接下来博主又找到了AlgerMusic项目，发现其可以完美适配网易云登录。
+查阅后可以通过 `./listen1_2.33.0_linux_x86_64.AppImage --no-sandbox` 解除沙箱限制。但是比较遗憾，上游 issue `#1372` 中提到 `v2.33.0` 目前无法进行网易云登录。随后博主尝试了 YesPlayMusic 项目，但也遇到了 `#2270` 中的问题且存在封号风险；最终换用了 AlgerMusic，可以正常适配网易云登录。
 
-### fzf安装
+### fzf 安装与终端效率工具
+
+[fzf](https://github.com/junegunn/fzf) 是一个命令行模糊查找工具，非常适合在 Linux 终端里快速检索历史命令和文件路径：
+
+```bash
+# Ubuntu / Debian
+sudo apt install fzf
+
+# Arch Linux
+sudo pacman -S fzf
+```
+
+启用对应 Shell 的键位绑定后，常用的三个快捷键即可直接生效：
+- `Ctrl + R`：模糊搜索命令历史
+- `Ctrl + T`：模糊搜索当前目录下的文件并插入命令行
+- `Alt + C`：模糊搜索并快速 `cd` 进入子目录
+
+Windows 下的类似终端增强配置记录在 [[terminal-config|Windows 终端的配置]] 中。

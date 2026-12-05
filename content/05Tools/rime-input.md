@@ -3,6 +3,7 @@ title: 小狼毫输入法配置
 draft: true
 author: Qin Tianhao
 authorLink: https://github.com/QTH1225
+description: 记录 Windows 下 Rime（小狼毫）输入法配合万象方案、双拼与辅助码的配置思路及词库维护方法。
 published: 2025-10-07
 tags:
   - Rime
@@ -15,11 +16,11 @@ tags:
 
 而我们要注意的，任何软件高定制化就意味着只有经过复杂的设置才能形成一个适合自己的一套工具。如果你的需求只是仅仅打字即可，没有那么多的定制化、本地化或隐私要求，那么你可以先去寻找一款合适的商用输入法。当旧工具没有明显缺陷的时候，不要花费比新工具节省的时间更多的时间去配置与学习新工具。
 
-博主使用的是万象方案，如果你使用全拼，那么可以使用雾凇拼音或者或者白霜拼音方案，这些输入方案对于全拼和双拼支持都比较友好。如果你使用双拼+辅助码的方案，那么可以使用墨奇或者万象方案，这些输入方案可以更自由地选择使用的辅助码方案。以下是仓库链接，在使用前应该仔细思考自己的需求，并阅读该方案的使用说明再决定配置哪个方案。
-[iDvel/rime-ice](https://github.com/iDvel/rime-ice)
-[zjralhf/rime--](https://github.com/zjralhf/rime--)
-[gaboolic/rime-shuangpin-fuzhuma](https://github.com/gaboolic/rime-shuangpin-fuzhuma)
-[amzxyz/rime-wanxiang](https://github.com/amzxyz/rime-wanxiang)
+博主使用的是万象方案，如果你使用全拼，那么可以使用雾凇拼音或者白霜拼音方案，这些输入方案对于全拼和双拼支持都比较友好。如果你使用双拼+辅助码的方案，那么可以使用墨奇或者万象方案，这些输入方案可以更自由地选择使用的辅助码方案。以下是仓库链接，在使用前应该仔细思考自己的需求，并阅读该方案的使用说明再决定配置哪个方案：
+- [iDvel/rime-ice](https://github.com/iDvel/rime-ice)
+- [zjralhf/rime--](https://github.com/zjralhf/rime--)
+- [gaboolic/rime-shuangpin-fuzhuma](https://github.com/gaboolic/rime-shuangpin-fuzhuma)
+- [amzxyz/rime-wanxiang](https://github.com/amzxyz/rime-wanxiang)
 
 ## 双拼设置
 ### 音码与形码
@@ -32,5 +33,14 @@ tags:
 ![万象配置文件展示](https://cdn.jsdelivr.net/gh/QTH1225/Blog_Figures/img/20251016205150651.png)
 
 ### 直接辅助码与间接辅助码
-搜狗输入中,一般使用的是间接辅助码。而在rime配置万象后，默认的是直接辅助码。这可能对一些习惯间接辅助码的人来说不太习惯，所以可以改为间接辅助码。关于直接辅助码与间接辅助码可以参考[萌新该选哪个辅助码方案](https://docs.qq.com/doc/DQ3dYQ2VXeXZtamhB)。
-## 词库设置
+搜狗输入法中一般使用的是间接辅助码，而在 Rime 配置万象后默认采用直接辅助码。这可能对习惯间接辅助码的同学来说不太顺手，可以在方案补丁文件里切换为间接辅助码。关于直接辅助码与间接辅助码的区别，可以参考[萌新该选哪个辅助码方案](https://docs.qq.com/doc/DQ3dYQ2VXeXZtamhB)。
+
+## 词库与自定义短语设置
+
+使用 Rime 维护词库时，建议遵循**“不动原文件、只写 `.custom.yaml` 补丁”**的原则，方便后续跟着上游方案升级：
+
+1. **固定常用短语**：邮箱、常用专业术语（如结构工程、电化学材料名词）可写入 `custom_phrase.txt`，避免每次翻页选词。
+2. **更新上游词库与语法模型**：万象 / 雾凇等方案会定期更新词库与语言模型，更新后点击“重新部署”即可生效。
+3. **用户词典备份与同步**：在 `installation.yaml` 中指定 `sync_dir` 到网盘目录，定期点击“用户资料同步”，即可在 Windows（小狼毫）与 Linux（IBus-Rime / Fcitx5-Rime）之间同步个人造词。
+
+相关工具记录：[[pc-software|PC 软件推荐]]（含双拼按键对比）与 [[linux-setup|初识 Linux]]（Ubuntu 下 Rime 横向候选配置）。
