@@ -3,6 +3,7 @@ title: 建筑图绘制笔记
 draft: false
 author: Qin Tianhao
 authorLink: https://github.com/QTH1225
+description: 按建筑平面图绘制顺序整理 AutoCAD 图层、轴线、墙体、门窗、标注与出图打印操作及常用命令。
 published: 2026-11-08
 tags:
   - 工程制图
@@ -186,3 +187,7 @@ tags:
 
 - 《房屋建筑制图统一标准》GB/T 50001—2017：[标准公告及附件](https://design.zafu.edu.cn/info/1059/4098.htm)。
 - Autodesk：[AutoCAD 命令与快捷键](https://www.autodesk.com/shortcuts/autocad)、[多线 MLINE](https://help.autodesk.com/cloudhelp/2022/ENU/AutoCAD-Core/files/GUID-A6839A41-0D81-44F2-953A-220307F9380A.htm)、[圆弧 ARC](https://help.autodesk.com/cloudhelp/2022/ENU/AutoCAD-Core/files/GUID-30ECFD30-A1D6-4D60-9DD1-B487603F6772.htm)。
+
+## 相关笔记
+
+- [[shear-wall-layout|剪力墙布置要求]]

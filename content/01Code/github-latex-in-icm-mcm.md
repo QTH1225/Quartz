@@ -25,17 +25,17 @@ Github ：[QTH1225/LaTeX-in-ICM-MCM](https://github.com/QTH1225/LaTeX-in-ICM-MCM
      <td><img alt="模板预览1" src="https://cdn.jsdelivr.net/gh/QTH1225/Blog_Figures/img/20251212111918655.webp"></td>
      <td><img alt="模板预览2" src="https://cdn.jsdelivr.net/gh/QTH1225/Blog_Figures/img/20251212111918656.webp"></td>
      <td><img alt="模板预览3" src="https://cdn.jsdelivr.net/gh/QTH1225/Blog_Figures/img/20251212142108823.webp"></td>
-   <tr>
+   </tr>
    <tr>
      <td><img alt="模板功能1" src="https://cdn.jsdelivr.net/gh/QTH1225/Blog_Figures/img/20251212111635350.png"></td>
      <td><img alt="模板功能2" src="https://cdn.jsdelivr.net/gh/QTH1225/Blog_Figures/img/20251212111635351.png"></td>
      <td><img alt="模板功能3" src="https://cdn.jsdelivr.net/gh/QTH1225/Blog_Figures/img/20251212111635352.png"></td>
-   <tr>
+   </tr>
    <tr>
      <td><img alt="模板功能4" src="https://cdn.jsdelivr.net/gh/QTH1225/Blog_Figures/img/20251212111635353.png"></td>
      <td><img alt="模板功能5" src="https://cdn.jsdelivr.net/gh/QTH1225/Blog_Figures/img/20251212111635354.png"></td>
      <td><img alt="模板功能6" src="https://cdn.jsdelivr.net/gh/QTH1225/Blog_Figures/img/20251212111635355.png"></td>
-   <tr>
+   </tr>
  </table>
 </div>
 
@@ -43,6 +43,8 @@ Github ：[QTH1225/LaTeX-in-ICM-MCM](https://github.com/QTH1225/LaTeX-in-ICM-MCM
 
 - 基本的LaTeX语法
 - 常用的LaTeX宏包（如`amsmath`, `graphicx`, `hyperref`等）
+
+如果平时也在 Obsidian 中记数学公式笔记，可以配合 [[latex-snippets|LaTeX 中的 Snippets 设置]] 提升输入效率；另有按周整理的 [[github-research-diary-template|研究日记 LaTeX 模板]]。
 - 如何编译LaTeX文档（如使用`pdflatex`, `xelatex`, `lualatex`等）
 
 如果你没有LaTeX环境，建议使用Overleaf等在线平台进行编译。

@@ -1,5 +1,5 @@
 ---
-title: 张量分析初步
+title: 弹塑性力学|张量分析初步
 draft: false
 author: Qin Tianhao
 authorLink: https://github.com/QTH1225
@@ -23,7 +23,7 @@ $$
 $$
 \begin{pmatrix}
 \sigma_{x} & \tau_{xy} & \tau_{xz} \\
-\tau_{yz} & \sigma_{y} & \tau_{yz} \\
+\tau_{yx} & \sigma_{y} & \tau_{yz} \\
 \tau_{zx} & \tau_{zy} & \sigma_{z}
 \end{pmatrix}=
 \begin{pmatrix}
@@ -35,7 +35,7 @@ $$
 $$
 \begin{pmatrix}
 \varepsilon_{x} & \varepsilon_{xy} & \varepsilon_{xz} \\
-\varepsilon_{yz} & \varepsilon_{y} & \varepsilon_{yz} \\
+\varepsilon_{yx} & \varepsilon_{y} & \varepsilon_{yz} \\
 \varepsilon_{zx} & \varepsilon_{zy} & \varepsilon_{z}
 \end{pmatrix}=
 \begin{pmatrix}
@@ -59,8 +59,8 @@ $$A_{i}B_{i}=A_{1}B_{1}+A_{2}B_{2}+A_{3}B_{3}=\sum_{i=1}^{3}A_{i}B_{i}=\mathbf{A
 $$
 \begin{cases}
 C_{i 1}B_{i}=C_{11}B_{1}+C_{21}B_{2}+C_{31}B_{3} \\
-C_{i 2}B_{i}=C_{11}B_{1}+C_{21}B_{2}+C_{32}B_{3} \\
-C_{i 3}B_{i}=C_{11}B_{1}+C_{21}B_{2}+C_{33}B_{3} \\
+C_{i 2}B_{i}=C_{12}B_{1}+C_{22}B_{2}+C_{32}B_{3} \\
+C_{i 3}B_{i}=C_{13}B_{1}+C_{23}B_{2}+C_{33}B_{3} \\
 \end{cases}
 $$
 
@@ -100,7 +100,7 @@ f_{,i}=\frac{ \partial f }{ \partial x_{i} },\quad f_{,ij}=\frac{ \partial^{2} f
 $$
 则我们的应力分量可以表示为
 $$
-\sigma_{ij,k}=\frac{ \partial \sigma_{ij} }{ \partial x_{k} },\quad \sigma_{ij,j}=\frac{ \partial \sigma_{ij} }{ \partial x_{j} } =\frac{ \partial \sigma_{i_{1}} }{ \partial x_{1} } +\frac{ \partial \sigma_{i_{2}} }{ \partial x_{2} }+\frac{ \partial i_{3} }{ \partial x_{3} } 
+\sigma_{ij,k}=\frac{ \partial \sigma_{ij} }{ \partial x_{k} },\quad \sigma_{ij,j}=\frac{ \partial \sigma_{ij} }{ \partial x_{j} } =\frac{ \partial \sigma_{i1} }{ \partial x_{1} } +\frac{ \partial \sigma_{i2} }{ \partial x_{2} }+\frac{ \partial \sigma_{i3} }{ \partial x_{3} }
 $$
 
 这里的  $j$ 重复，所以我们对 $j=1,2,3$ 进行求和。
@@ -196,7 +196,7 @@ l_{13} & l_{23} & l_{33}
 \end{pmatrix}
 \end{gathered}
 $$
-即$(l_{ij})^{-1}=(l_{ij})^{T}=l_{ij}$
+即 $(l_{ij})^{-1}=(l_{ij})^{T}=l_{ji}$
 ### 张量的定义
 张量元素的个数由空间维数 $N$ 与阶数 $n$ 决定，即等于 $N^{n}$ 。此时我们可以在三维直角坐标系中定义张量。
 - 零阶张量的定义
@@ -225,22 +225,25 @@ $$
 即 $T_{i}'=l_{ij}T_{j}$ 成立，那么我们称数组 $T_{i}(i=1,2,3)$ 为一阶张量（矢量）。
 - 二阶张量的定义
 
-坐标系 $Oxyz$ 下的数组 $T_{i}(i=1,2,3)$ 在坐标变换为 $Ox'y'z'$ 后，数组由 $T_{i}(i=1,2,3)$ 变为 $T_{i}'(i=1,2,3)$ ，如果变换前后满足$$T_{ij}'=l_{i m}l_{j n}T_{mn}$$ 或者 $$T_{ij}=l_{mi}l_{nj}T_{mn}'$$ 则我们称数组 $T_{ij}(i=1,2,3)$ 为二阶张量，用矩阵表示这个条件为：
+坐标系 $Oxyz$ 下的数组 $T_{ij}(i,j=1,2,3)$ 在坐标变换为 $Ox'y'z'$ 后，数组由 $T_{ij}(i,j=1,2,3)$ 变为 $T_{ij}'(i,j=1,2,3)$ ，如果变换前后满足$$T_{ij}'=l_{i m}l_{j n}T_{mn}$$ 或者 $$T_{ij}=l_{mi}l_{nj}T_{mn}'$$ 则我们称数组 $T_{ij}(i,j=1,2,3)$ 为二阶张量，用矩阵表示这个条件为（其中 $L=(l_{ij})$）：
+$$
+T'=L T L^{T}
+$$
 
 -  $n$ 阶张量的定义
 
 如果有数组 $T_{i_{1}i_{2}\dots i_{n}}(i_{1},i_{2}\dots,i_{n}=1,2,3)$ ，显然该数组的元素为 $3^{n}$ 个，如果在新的坐标系下，该数组变为$T'_{i_{1}i_{2}\dots i_{n}}(i_{1},i_{2}\dots,i_{n}=1,2,3)$，如果变换前后满足如下关系：
 $$
-T'_{i_{1}i_{2}\dots i_{n}}=l_{i_{1}j_{1}}l_{i_{2}}j_{2}\dots l_{i_{n}j_{n}}T_{j_{1}j_{2}\dots j_{n}}
+T'_{i_{1}i_{2}\dots i_{n}}=l_{i_{1}j_{1}}l_{i_{2}j_{2}}\dots l_{i_{n}j_{n}}T_{j_{1}j_{2}\dots j_{n}}
 $$
 或者
 $$
-T_{j_{1}j_{2}\dots j_{n}}=l_{j_{1}i_{1}}l_{j_{2}i_{2}}\dots l_{j_{n}i_{n}}T'_{j_{1}j_{2}\dots j_{n}}
+T_{j_{1}j_{2}\dots j_{n}}=l_{i_{1}j_{1}}l_{i_{2}j_{2}}\dots l_{i_{n}j_{n}}T'_{i_{1}i_{2}\dots i_{n}}
 $$
 那么称$T_{i_{1}i_{2}\dots i_{n}}(i_{1},i_{2}\dots i_{n})$为$n$阶张量，也可以表示为$T_{i_{n}}$。
 ## 张量的代数运算
 ### 张量的相等
-如果两个张量 $A$ 与 $B$ 在同一坐标下的**各个分量均相同**，则称这两个分量相等，记为 $A=B$.
+如果两个张量 $A$ 与 $B$ 在同一坐标下的**各个分量均相同**，则称这两个张量相等，记为 $A=B$.
 ### 张量的加法
 如果两个张量 $A$ 与 $B$ 同阶，那它们在同一坐标系中的**各个对应分量相加**的操作称为 $A$ 与 $B$ 的和，记为 $A+B$ .
 ### 张量的数乘
@@ -258,7 +261,7 @@ $$
 例如二阶张量$\sigma_{ij}\to\sigma_{ii}=\sigma_{11}+\sigma_{22}+\sigma_{33}$，可以看出该二阶张量缩并后成为一个0阶张量（标量）；对于三阶张量进行缩并$A_{ijk}\to A_{ijj}=A_{i 11}+A_{i 22}+A_{i 33}$，可以看出三阶张量缩并后成为了1阶张量。
 
 ### 张量的内积（点乘）
-对张量 $A$ 和 $B$ 的乘积进行一次缩并运算，其中参与缩并的两个下标为**前一个张量的最后一个下标与最后一个张量的第一个下标**，这种操作称为张量的内积，记为 $A\cdot B$ 。下面我们对不同阶张量的内积进行讨论:
+对张量 $A$ 和 $B$ 的乘积进行一次缩并运算，其中参与缩并的两个下标为**前一个张量的最后一个下标与后一个张量的第一个下标**，这种操作称为张量的内积，记为 $A\cdot B$ 。下面我们对不同阶张量的内积进行讨论:
 
 - 两个一阶张量 $A=A_{i}$ ，$B=B_{j}$，则 $A\cdot B=A_{i}B_{i}$ 结果为标量。
 - 两个二阶张量 $A=A_{ij}$，$B=B_{kl}$ ，则 $A\cdot B=A_{ik}B_{kl}$ ，结果仍然是一个二阶张量。此时张量点乘实际上就是矩阵的乘法。

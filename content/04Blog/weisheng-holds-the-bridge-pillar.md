@@ -3,6 +3,7 @@ title: 微小说|尾生抱树
 draft: false
 author: Qin Tianhao
 authorLink: https://github.com/QTH1225
+description: 当《庄子》中的尾生遇上《等待戈多》，一篇关于漫长守候的微小说。
 published: 2026-10-09
 tags:
   - 随笔故事

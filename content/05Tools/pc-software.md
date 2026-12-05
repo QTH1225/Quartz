@@ -65,7 +65,7 @@ ContextMenuManager：鼠标右键管理软件，防止右键无用选项挤占�
 
 格式工厂：主要进行视频类的格式转换
 
-[Obsidian](https://obsidian.md/)或[Notion](https://www.notion.com/)等笔记软件：使用md格式的笔记软件
+[Obsidian](https://obsidian.md/)或[Notion](https://www.notion.com/)等笔记软件：使用md格式的笔记软件（Markdown 语法速查见 [[markdown-basics|Markdown 写作与扩展语法整理]]，Obsidian 博客实践见 [[obsidian-mizuki|Obsidian×Mizuki 博客发布流程]]）
 
 [Zotero](https://www.zotero.org/)或[EndNote](https://endnote.com/zh/)等文献管理软件：进行文献管理以及分析
 

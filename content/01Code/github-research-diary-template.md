@@ -87,6 +87,12 @@ tags:
 2. **相同方式共享 (ShareAlike)**：如果您再混合、转换或者基于本作品进行创作，您必须基于与原先许可协议相同的许可协议分发您所贡献的作品。
 3. **不加限制**：您可以以任何形式 or 格式复制、发行本作品，甚至用于商业目的，只要您遵守上述条款。
 
+## 相关内容
+
+- [[github-latex-in-icm-mcm|开源项目｜美赛 LaTeX 模板]]
+- [[latex-snippets|LaTeX 中的 Snippets 设置]]
+- [[Projects|参与项目]]
+
 ## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=QTH1225/Research-Diary-Template&type=Date)](https://star-history.com/#QTH1225/Research-Diary-Template&Date)

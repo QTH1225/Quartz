@@ -152,6 +152,10 @@ def hello(name: str) -> str:
 ![图片名称](../Attachments/01Code/markdown-example.svg)
 ```
 
+效果如下：
+
+![图片名称](../Attachments/01Code/markdown-example.svg)
+
 在当前博客中，单独成段的 Markdown 图片会被转换成带图注的图片：方括号里的文字会显示为图片下方的名称。这样比手写 HTML 更适合在 Obsidian 中维护。
 
 ### 转义
@@ -292,4 +296,4 @@ Markdown 的关键不是把所有语法都用上，而是让内容结构稳定�
 - Mermaid 适合表达流程和关系，不适合承载过多文字。
 - 非标准扩展语法要谨慎使用，最好确认 Quartz 和 Obsidian 都能正常渲染。
 
-对个人博客来说，Markdown 最重要的价值是降低写作和迁移成本。只要保持语法简单、文件结构清晰、附件路径稳定，一篇文章就可以同时服务于本地知识库和在线博客。
+对个人博客来说，Markdown 最重要的价值是降低写作和迁移成本。只要保持语法简单、文件结构清晰、附件路径稳定，一篇文章就可以同时服务于本地知识库和在线博客。进一步的工作流与公式快捷输入配置，可参考 [[obsidian-mizuki|Obsidian×Mizuki 博客发布流程]] 与 [[latex-snippets|LaTeX 中的 Snippets 设置]]。

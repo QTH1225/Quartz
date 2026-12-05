@@ -38,7 +38,7 @@ Github：[QTH1225/QTH1225](https://github.com/QTH1225/QTH1225)
 这些徽章可以是链接到你的个人信息页面，例如下面这些徽章。
 ```markdown
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/QTH1225)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:1340356343@qq.com)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:tianhaoqin@qq.com)
 [![Website](https://img.shields.io/badge/Blog-0088CC?style=for-the-badge&logo=google-chrome&logoColor=white)](https://tianhao.blog)
 These are the skills that I know and have mastered:
 ```
@@ -177,7 +177,7 @@ The number of views of this page is as follows.
 [![Ashutosh's github activity graph](https://github-readme-activity-graph.vercel.app/graph?username=QTH1225&theme=github-compact)](https://github.com/ashutosh00710/github-readme-activity-graph)
 ```
 ### GitHub Profile编辑器
-如果你不想进行繁琐组件研究，那么你可以使用[GitHub Profile编辑器](https://profilinator.rishav.dev/)。这是一个是一个可视化 profile 生成工具，使用者无需学习 Markdown 语法，仅需要在对应窗口中输入或者选择相应的内容，工具会自动生成 Markdown 脚本。脚本编辑完成以后，直接复制粘贴到自己的 Github 即可。
+如果你不想进行繁琐组件研究，那么你可以使用[GitHub Profile编辑器](https://profilinator.rishav.dev/)。这是一个可视化 profile 生成工具，使用者无需学习 Markdown 语法，仅需要在对应窗口中输入或者选择相应的内容，工具会自动生成 Markdown 脚本。脚本编辑完成以后，直接复制粘贴到自己的 Github 即可。
 ![GitHub Profile编辑器](https://cdn.jsdelivr.net/gh/QTH1225/Blog_Figures/img/20251107102828998.png)
 
 ## 放在最后
@@ -185,3 +185,5 @@ The number of views of this page is as follows.
 再次感谢所有这些开源组件的创作者以及相关配置教程的撰写者，这些都在博主配置过程中给予了莫大的帮助。本文主要参考的是：
 
 [超详细的 GitHub 个人主页美化教程 - peterjxl - 博客园](https://www.cnblogs.com/PeterJXL/p/18437094)
+
+如果你也想基于 Markdown 搭建自己的静态主页或了解 Markdown 扩展语法，可以继续查看 [[github-cvblog|CVBlog]] 与 [[markdown-basics|Markdown 写作与扩展语法整理]]。

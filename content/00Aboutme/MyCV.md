@@ -18,11 +18,10 @@ tags:
 
 课程：钢筋混凝土结构设计（96）、土力学（94）、建筑施工（94）、结构设计原理I（93）、结构设计原理II（91）、弹性力学（90）、材料力学（91）、钢与组合结构设计（91）
 
-我目前已经掌握了以下技能：
+# 技能与工具
 
-- LaTeX（开源项目：[LaTeX-in-ICM&MCM](https://github.com/QTH1225/LaTeX-in-ICM-MCM), [Research-Diary-Template](https://github.com/QTH1225/Research-Diary-Template))
-- Markdown
-- AutoCAD（基本命令以及天正绘图）
-- ANSYS
-- COMSOL
-- MATLAB
+- **工程与科研**：AutoCAD（基本命令与天正绘图，见 [[drawing-notes|建筑图绘制笔记]]）、ANSYS、COMSOL、MATLAB（见 [[matlab-linux|Arch Linux 下安装 MATLAB 与中文输入修复]]）
+- **排版与写作**：LaTeX（开源项目：[[github-latex-in-icm-mcm|LaTeX-in-ICM&MCM]]、[[github-research-diary-template|Research-Diary-Template]]，日常输入见 [[latex-snippets|LaTeX Snippets 配置]]）、Markdown（见 [[markdown-basics|Markdown 写作与扩展语法整理]]）
+- **开发与工作流**：Python、Git（见 [[github-wordgit|WordGit]]）、静态网站构建与 Obsidian 知识管理（见 [[github-cvblog|CVBlog]]、[[AboutSite|关于本站]]）
+
+更多项目、竞赛奖项与个人兴趣，可以查看 [[Projects|参与项目]]、[[Awards|荣誉奖励]] 与 [[Hobbies|个人爱好]]。

@@ -3,6 +3,7 @@ title: LaTeX中的Snippets设置
 draft: false
 author: Qin Tianhao
 authorLink: https://github.com/QTH1225
+description: Obsidian LaTeX Suite 插件的语法说明与个人数学公式 Snippets 完整配置参考。
 published: 2025-01-01
 tags:
   - LaTeX
@@ -21,6 +22,8 @@ Github:[artisticat1/obsidian-latex-suite](https://github.com/artisticat1/obsidia
 - [LaTeX symbols](https://www.cmor-faculty.rice.edu/~heinken/latex/symbols.pdf)（大量的LaTeX符号介绍）
 - [Detexify LaTeX handwritten symbol recognition](https://detexify.kirelabs.org/classify.html)（手写识别符号并给出LaTeX公式）
 - [The Short Introduction to LaTeX2e (Chinese Simplified)](https://ctan.math.washington.edu/tex-archive/info/lshort/chinese/lshort-zh-cn.pdf)（LaTeX2e，可以入门与了解LaTeX）
+
+关于 Obsidian 博客写作环境配置可参考 [[obsidian-mizuki|Obsidian×Mizuki 博客发布流程]]，更多 LaTeX 实战模板见 [[github-latex-in-icm-mcm|美赛 LaTeX 模板]] 与 [[github-research-diary-template|研究日记 LaTeX 模板]]。
 
 ## 我LaTeX的Snippets配置（持续更新）
 为了让大家可以更好地编辑自己的公式输入，这里对LaTeX suite的语法进行一定介绍并将自己的配置贴在文章末尾以供参考。
@@ -46,7 +49,7 @@ Github:[artisticat1/obsidian-latex-suite](https://github.com/artisticat1/obsidia
     {trigger: "dm", replacement: "$$\n$0\n$$", options: "tAw"},
     {trigger: "beg", replacement: "\\begin{$0}\n$1\n\\end{$0}", options: "mA"},
 ```
-下面这段是 符号以及
+下面这段用于快速插入破折号（已注释，按需开启）以及行间显示样式 `\displaystyle`：
 ```
     // Dashes
     // {trigger: "--", replacement: "–", options: "tA"},
@@ -54,7 +57,7 @@ Github:[artisticat1/obsidian-latex-suite](https://github.com/artisticat1/obsidia
     // {trigger: "—-", replacement: "---", options: "tA"},
     {trigger: "dsp", replacement: "\\displaystyle ", options: "mA"},
 ```
-### 罗马字母
+### 希腊字母
 ```
     // Greek letters
     {trigger: "aa", replacement: "\\alpha", options: "mA"},
@@ -331,7 +334,7 @@ Github:[artisticat1/obsidian-latex-suite](https://github.com/artisticat1/obsidia
 
 ```
 
-### 定理环境
+### 矩阵与公式环境
 
 ```
 

@@ -3,6 +3,7 @@ title: 剪力墙布置要求
 draft: false
 author: Qin Tianhao
 authorLink: https://github.com/QTH1225
+description: 依据 JGJ 3—2010 整理剪力墙、短肢剪力墙与框架—剪力墙结构的布置要求及方案初拟经验参考值。
 published: 2026-11-08
 tags:
   - 结构设计
@@ -133,6 +134,11 @@ B 为剪力墙之间的楼盖宽度，单位为 m。表中“—”表示该表�
 
 - 《高层建筑混凝土结构技术规程》JGJ 3—2010，第 7.1.1～7.1.3、7.1.8、8.1.2、8.1.5、8.1.7、8.1.8 条：[中国建筑出版传媒标准信息](https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&bookID=59384)。
 - [济南市住房和城乡建设局公开的规程文本](https://jncc.jinan.gov.cn/api-gateway/jpaas-web-server/front/document/download?fileName=1b3c4b9203204bb7a65ef92a63b5d3fd.pdf&fileUrl=n9s7FT%2FT21J6Ntg6aan3xDmP2b3NP5aKuPuvnTGi6ywBGukdIEGDUw3JUtH3JCfD6J9P70pJcsLFYGBqL5YcTihw%2BNMyLFse6wNe17KUZqv46EmM5560Tzy95VdbS7JJ)。
+
+## 相关笔记
+
+- [[drawing-notes|建筑图绘制笔记]]
+- [[Projects|参与项目（装配式框剪结构优化设计）]]
 
 <!--
 原记录中待核对出处的数值：

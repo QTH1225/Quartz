@@ -1,5 +1,5 @@
 ---
-title: 阅读笔记| 提问的艺术
+title: 阅读笔记|提问的艺术
 draft: false
 author: Qin Tianhao
 authorLink: https://github.com/QTH1225
@@ -23,8 +23,9 @@ tags:
 [How To Ask Questions The Smart Way](http://www.catb.org/~esr/faqs/smart-questions.html)(注：本指南不提供此项目的实际支持服务！)
 
 
-该书详细描述了应该如何进行有意义、精简有效的提问方式。博主认为作为网上较详细的、成体系的提问材料，值得反复阅读。所以此处也贴出中文版仓库以供参考。
-[ryanhanwu/How-To-Ask-Questions-The-Smart-Way](https://github.com/ryanhanwu/How-To-Ask-Questions-The-Smart-Way)
+该书详细描述了应该如何进行有意义、精简有效的提问方式。博主认为作为网上较详细的、成体系的提问材料，值得反复阅读。所以此处也贴出中文版仓库和本地 PDF 备份以供参考：
+- [ryanhanwu/How-To-Ask-Questions-The-Smart-Way](https://github.com/ryanhanwu/How-To-Ask-Questions-The-Smart-Way)
+- [[Attachments/03Notes/提问的艺术How-To-Ask-Questions-The-Smart-Way.pdf|《提问的艺术》中文 PDF 备份]]
 当然，此仓库也有它的对立面，向我们展示了傻问题往往是怎样的。
 [tangx/Stop-Ask-Questions-The-Stupid-Ways](https://github.com/tangx/Stop-Ask-Questions-The-Stupid-Ways)
 同时，有一些优秀的博主或网站也总结了相关的提问方式，此处列出以供参考。
@@ -61,7 +62,7 @@ tags:
 
 然后，你需要根据问题的特性来选择提问的平台或者方式。如果你的问题非常紧急且重要，博主还是推荐进行知识付费，毕竟专业的人可以更好更快地解决你的问题。如果你的问题只是简单的技术问题，那么你应该根据你问题的性质来进行分类提问或发布，入门问题与高级问题应当区分开来，使用问题可以与软件问题区分开来。如果对应论坛中没有找到对应板块，那么请尽量在标题中注明是属于哪一类的问题。同时，如果你的帖子或者问题回复量不佳，请慎重在不同的群组中转发你的问题。
 
-在提问的时候，请选择对应的论坛或者频道。不要在一个有着固定主题的群组或者频道中请教与与该主题毫无关系的问题。这样做不仅得到答案的可能微乎其微，同时也会招致厌恶。你可以在该网站上[All Sites - Stack Exchange](https://stackexchange.com/sites)寻找特定的主题来提问你的问题。也可以使用标签来进行选择你的问题。
+在提问的时候，请选择对应的论坛或者频道。不要在一个有着固定主题的群组或者频道中请教与该主题毫无关系的问题。这样做不仅得到答案的可能微乎其微，同时也会招致厌恶。你可以在该网站上[All Sites - Stack Exchange](https://stackexchange.com/sites)寻找特定的主题来提问你的问题。也可以使用标签来进行选择你的问题。
 - Super User 是问一些通用的电脑问题，如果你的问题跟代码或是写程序无关，只是一些网络连线之类的，请到这里。
     
 - Stack Overflow 是问写程序有关的问题。
@@ -121,7 +122,7 @@ tags:
 > 
 > *A*: STFW
 > 
-> *Clever Q*：我在Google与搜索了如何入门机器学习/深度学习，但是没有找到一个适合新手的，能否给我推荐几个适合入门的资料？
+> *Clever Q*：我在 Google 上搜索了如何入门机器学习/深度学习，但是没有找到一个适合新手的，能否给我推荐几个适合入门的资料？
 > 
 > *A*：他已经尝试自己去搜索了，只是可能需要一些筛选
 

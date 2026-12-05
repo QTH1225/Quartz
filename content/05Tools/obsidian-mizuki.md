@@ -11,6 +11,9 @@ tags:
   - Obsidian
 ---
 
+> [!NOTE] 归档说明
+> 本文记录的是本站 2025.10–2026.08 期间使用 Astro + Mizuki 主题时的发布流程，现已迁移至 Quartz v5（详见 [[AboutSite|关于本站]]）。其中 Obsidian 插件与多端同步方案仍具有参考价值。
+
 ## Mizuki博客的搭建
 ### 环境配置
 本博客使用基于Mizuki主题模板，进行了少量更改并在[EdgeOne Pages](https://edgeone.ai/zh/products/pages)上进行了部署。原作者的GitHub仓库如下。
@@ -118,7 +121,7 @@ lang: zh-CN
 
 3. **`LaTeX Suite`插件**
 
-关于如何在笔记中快速输入公式，那就不得不提[Gilles Castel](https://castel.dev/)大佬，他配置的Vim+Snippets具有恐怖的输入效率。但是配置比较麻烦而且不太适合国人笔记习惯，而该插件主要解决Markdown中LaTeX公式快速输入的问题，通过设置触发快捷键来进行LaTeX公式的快速输入。特别适合用Obsidian做理工科笔记的同学，该插件的配置可以参考<a href="/05tools/latex-snippets">LaTeX中的Snippets设置</a>（即[LaTeX中的Snippets设置](/05tools/latex-snippets)）以及[如何用LaTeX Suite真正实践数学笔记 - 经验分享 - Obsidian 中文论坛](https://forum-zh.obsidian.md/t/topic/22521)。该插件熟练之后可以很快地输入公式。例如下面的公式，我的实际键入与对应的LaTeX公式如下，可以看到，大部分括号`{}`、语法提示符`\`都被映射到了字母区，而不必不停地切换符号。
+关于如何在笔记中快速输入公式，那就不得不提[Gilles Castel](https://castel.dev/)大佬，他配置的Vim+Snippets具有恐怖的输入效率。但是配置比较麻烦而且不太适合国人笔记习惯，而该插件主要解决Markdown中LaTeX公式快速输入的问题，通过设置触发快捷键来进行LaTeX公式的快速输入。特别适合用Obsidian做理工科笔记的同学，该插件的配置可以参考 [[latex-snippets|LaTeX中的Snippets设置]] 以及[如何用LaTeX Suite真正实践数学笔记 - 经验分享 - Obsidian 中文论坛](https://forum-zh.obsidian.md/t/topic/22521)。该插件熟练之后可以很快地输入公式。例如下面的公式，我的实际键入与对应的LaTeX公式如下，可以看到，大部分括号`{}`、语法提示符`\`都被映射到了字母区，而不必不停地切换符号。
 ```
 	Input:dm sum ooo n=1 1/nsr = pisr/6
 	Output:
