@@ -53,8 +53,8 @@ test("rendering uses the existing backend, shared path and localized static asse
       TwikooComments({ envId })({
         cfg: { locale, baseUrl },
         fileData: {
-          slug: "05tools/mcm-template",
-          frontmatter: { translations: { zh: "/05tools/mcm-template" } },
+          slug: "01code/github-latex-in-icm-mcm",
+          frontmatter: { translations: { zh: "/01code/github-latex-in-icm-mcm" } },
         },
       }),
     )

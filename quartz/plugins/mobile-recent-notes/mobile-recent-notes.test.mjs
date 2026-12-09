@@ -81,7 +81,7 @@ test("desktop notes keep their collapsed behavior and bottom anchoring", () => {
   )
   assert.match(
     css,
-    /@media all and \(\$mobile\)\s*\{\s*\.sidebar\.left > \.recent-notes\s*\{\s*display: none;/,
+    /@media all and \(\$mobile\)\s*\{[\s\S]*?\.sidebar\.left > \.recent-notes\s*\{\s*display: none;/,
   )
 })
 

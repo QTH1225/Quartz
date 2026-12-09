@@ -2,6 +2,18 @@
 
 // put your custom CSS here!
 
+// Use crisp local CJK + Latin system font stacks to avoid slow/blocked external webfont requests.
+html:root {
+  --titleFont: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --headerFont: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bodyFont: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --codeFont: "JetBrains Mono", "Cascadia Code", "IBM Plex Mono", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+}
+
 .center > article p,
 .center > article li {
   text-align: justify;
@@ -318,6 +330,27 @@ article .yana-accent strong {
   margin: 0 auto 0.35rem;
 }
 
+// Keep shields.io badges inline and clean in both prose and tables.
+article img[src^="https://img.shields.io/"],
+.table-container table img[src^="https://img.shields.io/"] {
+  display: inline-block;
+  width: auto;
+  height: 20px;
+  margin: 0.25rem 0.35rem 0 0;
+  vertical-align: middle;
+  border-radius: 3px;
+}
+
+article a:has(> img[src^="https://img.shields.io/"]) {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+
+  > .external-icon {
+    display: none;
+  }
+}
+
 // Center Markdown images marked with a #center URL fragment, including linked images.
 article img[src$="#center"] {
   display: block;
@@ -354,7 +387,8 @@ article figure.image-caption > img {
 article figure.image-caption > figcaption {
   width: 100%;
   margin-top: 1rem;
-  color: #666;
+  color: var(--darkgray);
+  opacity: 0.78;
   font-style: italic;
   text-align: center;
 }
@@ -363,7 +397,8 @@ article p > img + em {
   display: block;
   margin-top: 1rem;
   margin-bottom: 1rem;
-  color: #666;
+  color: var(--darkgray);
+  opacity: 0.78;
   font-style: italic;
   text-align: center;
   transform: none;
@@ -377,7 +412,8 @@ article p > img + em {
 .table-container table img + br + em,
 .table-container table td > em:only-child {
   display: block;
-  color: #666;
+  color: var(--darkgray);
+  opacity: 0.78;
   font-style: italic;
   text-align: center;
 }

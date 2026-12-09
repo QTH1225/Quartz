@@ -5,7 +5,6 @@ export const legacyPaths = Object.freeze({
   "/02research/plasticity-2": "/posts/elastoplastic-mechanics-2",
   "/05tools/obsidian-mizuki": "/posts/obsidianmizuki",
   "/01code/github-profile": "/posts/github-profile",
-  "/05tools/mcm-template": "/posts/latex-mcm-template",
   "/01code/github-latex-in-icm-mcm": "/posts/latex-mcm-template",
 })
 

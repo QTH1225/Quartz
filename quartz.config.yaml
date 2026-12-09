@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
   pageTitle: Yana's Lab
-  pageTitleSuffix: ""
+  pageTitleSuffix: " | Yana's Lab"
   enableSPA: true
   enablePopovers: true
   analytics:
@@ -21,8 +21,8 @@ configuration:
     - 03Notes/Literature
     - 02Research/Literature
   theme:
-    fontOrigin: googleFonts
-    cdnCaching: true
+    fontOrigin: local
+    cdnCaching: false
     typography:
       header: Schibsted Grotesk
       body: Source Sans Pro
@@ -117,7 +117,7 @@ plugins:
     enabled: false
     order: 92
   - source: "@quartz-community/quartz-fonts"
-    enabled: true
+    enabled: false
   - source: "@quartz-themes/core"
     enabled: false
     options:
@@ -142,11 +142,11 @@ plugins:
   - source: "@quartz-community/favicon"
     enabled: true
   - source: "@quartz-community/og-image"
-    enabled: true
+    enabled: false
   - source: "@quartz-community/cname"
     enabled: true
   - source: "@quartz-community/canvas-page"
-    enabled: true
+    enabled: false
   - source: "@quartz-community/content-page"
     enabled: true
   - source: "@quartz-community/folder-page"
@@ -193,6 +193,33 @@ plugins:
       display: desktop-only
   - source: "@quartz-community/graph"
     enabled: true
+    options:
+      localGraph:
+        drag: true
+        zoom: true
+        depth: 1
+        scale: 1.1
+        repelForce: 0.8
+        centerForce: 0.25
+        linkDistance: 45
+        fontSize: 0.65
+        opacityScale: 1
+        showTags: false
+        focusOnHover: true
+        enableRadial: false
+      globalGraph:
+        drag: true
+        zoom: true
+        depth: -1
+        scale: 0.9
+        repelForce: 0.8
+        centerForce: 0.25
+        linkDistance: 45
+        fontSize: 0.65
+        opacityScale: 1
+        showTags: false
+        focusOnHover: true
+        enableRadial: true
     layout:
       position: right
       priority: 10
@@ -268,6 +295,7 @@ plugins:
     options:
       links:
         GitHub: https://github.com/QTH1225/Quartz
+        Email: mailto:tianhaoqin@qq.com
         RSS: /index.xml
       license:
         text: CC BY-NC-SA 4.0
@@ -306,7 +334,7 @@ plugins:
       priority: 25
       display: mobile-only
   - source: "@quartz-community/bases-page"
-    enabled: true
+    enabled: false
     options: {}
     order: 50
   - source: "@quartz-community/note-properties"
@@ -327,7 +355,7 @@ plugins:
     options: {}
     order: 45
   - source: "@quartz-community/encrypted-pages"
-    enabled: true
+    enabled: false
     options:
       iterations: 600000
       passwordField: password

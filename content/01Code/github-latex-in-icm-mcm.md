@@ -19,6 +19,8 @@ tags:
 
 Github ：[QTH1225/LaTeX-in-ICM-MCM](https://github.com/QTH1225/LaTeX-in-ICM-MCM)
 
+[![Stars](https://img.shields.io/github/stars/QTH1225/LaTeX-in-ICM-MCM?style=flat-square&color=f59e0b)](https://github.com/QTH1225/LaTeX-in-ICM-MCM) [![Downloads](https://img.shields.io/github/downloads/QTH1225/LaTeX-in-ICM-MCM/total?style=flat-square&color=2ea44f)](https://github.com/QTH1225/LaTeX-in-ICM-MCM/releases)
+
 <div align="center">
 <table>
    <tr>

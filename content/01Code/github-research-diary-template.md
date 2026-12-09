@@ -13,6 +13,8 @@ tags:
 
 [GitHub 仓库](https://github.com/QTH1225/Research-Diary-Template) · [原始 README](https://github.com/QTH1225/Research-Diary-Template/blob/main/README.md)
 
+[![Stars](https://img.shields.io/github/stars/QTH1225/Research-Diary-Template?style=flat-square&color=f59e0b)](https://github.com/QTH1225/Research-Diary-Template)
+
 这是一个基于 [Mikhail Klassen](mailto:mikhail.klassen@gmail.com) 模板改进的科研日记 LaTeX 模板，由[Yana](https://github.com/QTH1225)于2026年进行简单改进，支持中文输入并保留了英文排版的专业性。
 
 ## 效果展示

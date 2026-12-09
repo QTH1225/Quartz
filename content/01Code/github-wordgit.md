@@ -12,7 +12,9 @@ tags:
   - WPS
 ---
 
-[GitHub 仓库](https://github.com/QTH1225/WordGit) · [原始 README](https://github.com/QTH1225/WordGit/blob/main/README.md) · [WPS 安装说明](https://github.com/QTH1225/WordGit/blob/main/docs/WPS.md)
+[GitHub 仓库](https://github.com/QTH1225/WordGit) · [在线文档](https://qth1225.github.io/WordGit/) · [原始 README](https://github.com/QTH1225/WordGit/blob/main/README.md) · [WPS 安装说明](https://github.com/QTH1225/WordGit/blob/main/docs/WPS.md)
+
+[![Stars](https://img.shields.io/github/stars/QTH1225/WordGit?style=flat-square&color=f59e0b)](https://github.com/QTH1225/WordGit) [![Downloads](https://img.shields.io/github/downloads/QTH1225/WordGit/total?style=flat-square&color=2ea44f)](https://github.com/QTH1225/WordGit/releases)
 
 WordGit 为 Word 和 WPS 文字的 `.docx` 稿件提供 Git 版本管理。你可以在编辑器里提交修改、查看历史、合并返稿，也可以通过 GitHub 或 Gitee 与协作者同步。
 

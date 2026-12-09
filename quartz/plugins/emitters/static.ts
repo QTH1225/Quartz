@@ -18,6 +18,14 @@ export const Static: QuartzEmitterPlugin = () => ({
       await fs.promises.copyFile(src, dest)
       yield dest
     }
+    const baseUrl = String(cfg.configuration.baseUrl ?? "").replace(/\/+$/, "")
+    const robotsLines = ["User-agent: *", "Allow: /"]
+    if (baseUrl) {
+      robotsLines.push("", `Sitemap: https://${baseUrl}/sitemap.xml`)
+    }
+    const robotsDest = joinSegments(argv.output, "robots.txt") as FilePath
+    await fs.promises.writeFile(robotsDest, `${robotsLines.join("\n")}\n`, "utf8")
+    yield robotsDest
   },
   async *partialEmit() {},
 })

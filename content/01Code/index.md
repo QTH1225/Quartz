@@ -10,10 +10,11 @@ description: 收录个人开源项目、计算机基础、GitHub 主页配置与
 
 ## 开源项目
 
-- [[github-wordgit|WordGit]]：Word / WPS 文字的 Git 版本控制、返稿合并与协作插件
-- [[github-cvblog|CVBlog]]：以简历为首页的极简风静态博客
 - [[github-latex-in-icm-mcm|美赛 LaTeX 模板]]：基于 EasyMCM 深度优化的 MCM/ICM 论文模板
+- [[github-wordgit|WordGit]]：Word / WPS 文字的 Git 版本控制、返稿合并与协作插件（[文档](https://qth1225.github.io/WordGit/)）
+- [Research-guide](https://github.com/QTH1225/Research-guide)：分阶段中文科研入门手册（6 阶段 35 章，[在线阅读](https://research-guide.cn/)）
 - [[github-research-diary-template|研究日记 LaTeX 模板]]：按年、月、周整理的中文科研日记模板
+- [[github-cvblog|CVBlog]]：以简历为首页的极简风静态博客（[在线演示](https://my-cvblog.netlify.app/)）
 
 ## 写作与开发实践
 

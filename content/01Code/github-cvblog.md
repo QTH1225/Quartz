@@ -12,7 +12,9 @@ tags:
   - 静态网站
 ---
 
-[GitHub 仓库](https://github.com/QTH1225/CVBlog) · [中文版 README](https://github.com/QTH1225/CVBlog/blob/main/README.zh-CN.md) · [英文版 README](https://github.com/QTH1225/CVBlog/blob/main/README.md)
+[GitHub 仓库](https://github.com/QTH1225/CVBlog) · [在线演示](https://my-cvblog.netlify.app/) · [中文版 README](https://github.com/QTH1225/CVBlog/blob/main/README.zh-CN.md) · [英文版 README](https://github.com/QTH1225/CVBlog/blob/main/README.md)
+
+[![Stars](https://img.shields.io/github/stars/QTH1225/CVBlog?style=flat-square&color=f59e0b)](https://github.com/QTH1225/CVBlog) [![Downloads](https://img.shields.io/github/downloads/QTH1225/CVBlog/total?style=flat-square&color=2ea44f)](https://github.com/QTH1225/CVBlog/releases)
 
 以简历为主页的静态博客，提供项目、工作经历、荣誉奖项、论文、课外活动和笔记。主页保持紧凑的简历排版，通过 **View all →** 查看分类列表，再进入详情页。网站统一使用英文，项目说明文档提供中英双语。
 
