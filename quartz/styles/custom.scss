@@ -14,22 +14,15 @@ html:root {
     Menlo, Consolas, monospace;
 }
 
+// Keep prose naturally left-aligned so CJK lines are never stretched with wide character gaps.
 .center > article p,
 .center > article li {
-  text-align: justify;
-  text-align-last: start;
-  text-justify: auto;
-}
-
-html[lang^="en"] .center > article p,
-html[lang^="en"] .center > article li {
-  hyphens: auto;
+  text-align: left;
 }
 
 .center > article pre,
 .center > article pre code {
   text-align: left;
-  text-align-last: auto;
 }
 
 .center > article code {
@@ -191,12 +184,6 @@ article .yana-accent strong {
 }
 
 @media all and ($mobile) {
-  .center > article p,
-  .center > article li {
-    text-align: left;
-    text-align-last: left;
-  }
-
   .sidebar.left > .recent-notes {
     display: none;
   }
@@ -349,6 +336,10 @@ article a:has(> img[src^="https://img.shields.io/"]) {
   > .external-icon {
     display: none;
   }
+}
+
+article a:has(> img[src^="https://readme-typing-svg.demolab.com"]) > .external-icon {
+  display: none;
 }
 
 // Center Markdown images marked with a #center URL fragment, including linked images.
