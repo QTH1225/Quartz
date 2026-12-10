@@ -2,14 +2,15 @@
 
 // put your custom CSS here!
 
-// Use crisp local CJK + Latin system font stacks to avoid slow/blocked external webfont requests.
+// Put Latin system fonts before CJK fonts so digits and Latin headings use crisp native
+// 400/600 weights (e.g. SF Pro / Segoe UI), while CJK falls back cleanly to PingFang / YaHei.
 html:root {
-  --titleFont: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui,
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --headerFont: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui,
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --bodyFont: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui,
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --titleFont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --headerFont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --bodyFont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
   --codeFont: "JetBrains Mono", "Cascadia Code", "IBM Plex Mono", ui-monospace, SFMono-Regular,
     Menlo, Consolas, monospace;
 }
