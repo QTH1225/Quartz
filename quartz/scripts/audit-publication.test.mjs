@@ -58,6 +58,21 @@ test("English RSS, sitemap, and encoded page links are rejected", (t) => {
   }
 })
 
+test("case-redirect stubs to Chinese pages pass while redirects to English pages are rejected", (t) => {
+  const { root, write } = fixture(t)
+  write(
+    "00Aboutme/AboutSite.html",
+    '<!DOCTYPE html><html lang="en-us"><head><link rel="canonical" href="../00aboutme/aboutsite"><meta http-equiv="refresh" content="0; url=../00aboutme/aboutsite"></head></html>',
+  )
+  assert.deepEqual(auditPublication(root).errors, [])
+
+  write(
+    "old-en.html",
+    '<!DOCTYPE html><html lang="en-us"><head><meta http-equiv="refresh" content="0; url=/en/about"></head></html>',
+  )
+  assert.ok(auditPublication(root).errors.some((e) => e.includes("重定向目标指向本站英文页面")))
+})
+
 test("a missing build or search index cannot silently pass", (t) => {
   const { root } = fixture(t)
   fs.unlinkSync(path.join(root, "static/contentIndex.json"))

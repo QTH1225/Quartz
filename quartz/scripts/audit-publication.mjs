@@ -54,7 +54,24 @@ export function auditPublication(outputRoot, { baseUrl = "tianhao.blog" } = {}) 
   for (const file of pages) {
     const relative = path.relative(root, file)
     const nodes = elements(fromHtml(fs.readFileSync(file, "utf8")))
-    if (nodes.some((node) => node.tagName === "html" && /^en(?:-|$)/i.test(node.properties.lang))) {
+    const redirectMeta = nodes.find(
+      (node) =>
+        node.tagName === "meta" &&
+        String(node.properties.httpEquiv ?? "").toLowerCase() === "refresh" &&
+        /^0;\s*url=/i.test(node.properties.content ?? ""),
+    )
+    if (redirectMeta) {
+      const target = String(redirectMeta.properties.content)
+        .replace(/^0;\s*url=/i, "")
+        .trim()
+      if (target && isEnglishUrl(target)) {
+        errors.push(`${relative}：重定向目标指向本站英文页面`)
+      }
+    }
+    if (
+      !redirectMeta &&
+      nodes.some((node) => node.tagName === "html" && /^en(?:-|$)/i.test(node.properties.lang))
+    ) {
       errors.push(`${relative}：不应发布英文页面`)
     }
     if (nodes.some((node) => node.properties.className?.includes("language-switch"))) {

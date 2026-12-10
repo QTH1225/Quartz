@@ -61,6 +61,18 @@ function asCaptionFigure(paragraph) {
   }
 }
 
+function applyLazyImageAttrs(node) {
+  if (!node || typeof node !== "object") return
+  if (node.type === "element" && node.tagName === "img") {
+    node.properties ??= {}
+    if (node.properties.loading === undefined) node.properties.loading = "lazy"
+    if (node.properties.decoding === undefined) node.properties.decoding = "async"
+  }
+  if (Array.isArray(node.children)) {
+    for (const child of node.children) applyLazyImageAttrs(child)
+  }
+}
+
 function transformImageCaptions() {
   return (tree) => {
     function walk(parent) {
@@ -68,7 +80,13 @@ function transformImageCaptions() {
 
       parent.children = parent.children.map((child) => {
         if (child?.type === "element" && child.tagName === "p") {
-          return asCaptionFigure(child) ?? child
+          const figure = asCaptionFigure(child)
+          if (figure) {
+            applyLazyImageAttrs(figure)
+            return figure
+          }
+          applyLazyImageAttrs(child)
+          return child
         }
 
         walk(child)
@@ -77,6 +95,7 @@ function transformImageCaptions() {
     }
 
     walk(tree)
+    applyLazyImageAttrs(tree)
   }
 }
 

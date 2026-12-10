@@ -51,19 +51,14 @@ tags:
 3. 安装类型选择“其他选项（手动分区）”，跳过 Ventoy U 盘设备，找到前面腾出的空闲分区，点击 `+` 创建根挂载点 `/`（如需独立家目录可再分 `/home`）；
 4. 将“安装启动引导器的设备”指向 Windows 原有的 EFI 分区（通常标注为 `Windows Boot Manager` 所在分区），最后点击“现在安装”，完成时区、用户名与密码设置即可。
 
-
-
-
-
-
 ## Linux的软件配置
 
 ### MATLAB（Arch Linux / Niri）
 
 在 Arch Linux 的 Niri/Wayland 桌面上使用 MPM 安装 MATLAB R2026b，以及下载中断、启动崩溃和中文输入无法切换的完整排查，单独记录在 [[matlab-linux|Arch Linux 下安装 MATLAB 与中文输入修复]]。最终通过在线授权模式启动，并使用 `QT_IM_MODULE=ibus`、`QT_IM_MODULES=ibus`、`QT_QPA_PLATFORM=xcb` 和 `IBUS_USE_PORTAL=1` 接通 Fcitx5 的 IBus 兼容接口。
 
-### 备份Backup
-这个可以直接使用ubuntu自带的备份或下载timeshift进行系统备份。备份时需要注意是否备份了个人文件，还是仅备份系统文件。
+### 系统备份（Backup / Timeshift）
+可以直接使用 Ubuntu 自带的备份工具，或安装 Timeshift 定期制作系统快照。配置备份时需注意区分“仅备份系统文件”与“是否包含个人家目录文件”。
 
 ### Rime 输入法
 由于 Ubuntu 24.04 默认使用 IBus 框架，安装 `ibus-rime` 后可在用户配置目录 `~/.config/ibus/rime/` 下看到类似以下文件结构（方案选择与双拼配置另见 [[rime-input|小狼毫输入法配置]]）：
@@ -83,28 +78,26 @@ style:
   preedit_style: composition
 ```
 
-### flameshot 
-当安装flameshot并进行截图时，会跳出报错`Unable to capture screen`，在于它现在默认使用名为wayland的显示功能，而在 21.04 之前的版本中，Ubuntu 默认使用 xorg 作为其显示服务器。Wayland 默认不支持屏幕共享（至少到现在为止！）。你可以通过以下命令查看所使用的显示服务器。
+### Flameshot 截图修复
+在 Ubuntu 22.04 / 24.04 等默认使用 Wayland 显示服务器的环境下，安装 Flameshot 后直接截图可能会报错 `Unable to capture screen`（旧版系统默认使用 Xorg / X11）。可以先通过以下命令查看当前会话使用的显示服务器：
 ```bash
 echo $XDG_SESSION_TYPE
 ```
-此时，我们可以去更改系统配置将显示服务器更改为xorg(x11)，但是博主这里使用的是快捷键的方法。我们可以在`Settings -> Keyboard -> Custom Shortcuts -> +`，添加以下快捷方式进行使用。
-```
+此时可以切回 Xorg（X11），但博主这里采用的是保留 Wayland、直接配置自定义快捷键的方式：打开 `Settings -> Keyboard -> Custom Shortcuts -> +`，添加以下快捷方式即可正常调用截图：
+```text
 Name: Flameshot
 Command: sh -c "QT_QPA_PLATFORM=wayland flameshot gui"
-Shortcut: Ctrl + 1　(快捷键)
+Shortcut: Ctrl + 1（自定义快捷键）
 ```
 
 ### 音乐播放器安装
-博主先尝试安装了listen1，但是它在下载AppImage格式文件后单击打开没有反应，于是使用` ./listen1_2.33.0_linux_x86_64.AppImage`查看是否缺失包，出现了如下提示
+博主先尝试安装了 Listen1，但在下载 AppImage 格式文件后单击打开没有反应，于是从终端运行 `./listen1_2.33.0_linux_x86_64.AppImage` 查看是否缺失依赖，出现了如下提示：
 ```bash
 dlopen(): error loading libfuse.so.2
 
-AppImages require FUSE to run. 
-You might still be able to extract the contents of this AppImage 
-if you run it with the --appimage-extract option. 
-See 
-for more information
+AppImages require FUSE to run.
+You might still be able to extract the contents of this AppImage
+if you run it with the --appimage-extract option.
 ```
 在 **Ubuntu 24.04 及以上** 可以使用如下命令安装缺失的 FUSE 依赖：
 ```bash
@@ -129,9 +122,26 @@ sudo apt install fzf
 sudo pacman -S fzf
 ```
 
-启用对应 Shell 的键位绑定后，常用的三个快捷键即可直接生效：
+在对应的 Shell 配置文件中启用键位绑定并重新加载终端：
+
+```bash
+# Bash（~/.bashrc）：fzf >= 0.48
+eval "$(fzf --bash)"
+# 若 Ubuntu apt 安装版本较旧（如 0.44），可改为：
+# source /usr/share/doc/fzf/examples/key-bindings.bash
+
+# Zsh（~/.zshrc）：fzf >= 0.48
+source <(fzf --zsh)
+# 旧版可改为：
+# source /usr/share/doc/fzf/examples/key-bindings.zsh
+```
+
+启用后，常用的三个快捷键即可直接生效：
 - `Ctrl + R`：模糊搜索命令历史
 - `Ctrl + T`：模糊搜索当前目录下的文件并插入命令行
 - `Alt + C`：模糊搜索并快速 `cd` 进入子目录
 
-Windows 下的类似终端增强配置记录在 [[terminal-config|Windows 终端的配置]] 中。
+## 相关笔记
+
+- [[matlab-linux|Arch Linux 下安装 MATLAB 与中文输入修复]]
+- [[rime-input|小狼毫输入法配置]]

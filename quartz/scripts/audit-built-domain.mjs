@@ -50,11 +50,27 @@ for (const [prefix, expectedBase] of [["", base]]) {
   }
 }
 
+function isRedirectHtml(html) {
+  return (
+    /<meta\b[^>]*http-equiv=["']refresh["'][^>]*content=["']0;\s*url=/i.test(html) ||
+    /<meta\b[^>]*content=["']0;\s*url=[^"']*["'][^>]*http-equiv=["']refresh["']/i.test(html)
+  )
+}
+
 const pages = walk(outputRoot).filter((file) => file.endsWith(".html"))
 for (const file of pages) {
   const relative = path.relative(outputRoot, file)
   const expectedBase = base
   const html = fs.readFileSync(file, "utf8")
+  if (isRedirectHtml(html)) {
+    const refreshTarget = html
+      .match(/content=["']0;\s*url=([^"']+)["']/i)?.[1]
+      ?.trim()
+    if (refreshTarget && /^https?:\/\//i.test(refreshTarget)) {
+      checkUrl(refreshTarget, expectedBase, relative)
+    }
+    continue
+  }
   const meta = [
     ...html.matchAll(
       /<meta (?:property|name)="(og:url|twitter:url|twitter:domain)" content="([^"]+)"/g,

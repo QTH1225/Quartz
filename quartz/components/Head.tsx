@@ -5,6 +5,15 @@ import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
 
+function hastHasClass(node: unknown, target: string): boolean {
+  if (!node || typeof node !== "object") return false
+  const current = node as { properties?: { className?: unknown }; children?: unknown[] }
+  const className = current.properties?.className
+  if (Array.isArray(className) && className.includes(target)) return true
+  if (typeof className === "string" && className.split(/\s+/).includes(target)) return true
+  return Array.isArray(current.children) && current.children.some((child) => hastHasClass(child, target))
+}
+
 export default (() => {
   const Head: QuartzComponent = ({
     cfg,
@@ -35,6 +44,8 @@ export default (() => {
 
     const usesCustomOgImage = ctx.cfg.plugins.emitters.some((e) => e.name === "CustomOgImages")
     const ogImageDefaultPath = `https://${cfg.baseUrl}/static/og-image.png`
+    const ogImageExt = (getFileExtension(ogImageDefaultPath) ?? "png").replace(/^\./, "")
+    const pageHasMath = hastHasClass(fileData.htmlAst, "katex")
 
     const coreStylesheet = css[0]?.content
     const coreScript = js.find(
@@ -71,10 +82,9 @@ export default (() => {
             )}
           </>
         )}
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <meta name="og:site_name" content={cfg.pageTitle}></meta>
+        <meta property="og:site_name" content={cfg.pageTitle}></meta>
         <meta property="og:title" content={title} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -88,10 +98,7 @@ export default (() => {
             <meta property="og:image" content={ogImageDefaultPath} />
             <meta property="og:image:url" content={ogImageDefaultPath} />
             <meta name="twitter:image" content={ogImageDefaultPath} />
-            <meta
-              property="og:image:type"
-              content={`image/${getFileExtension(ogImageDefaultPath) ?? "png"}`}
-            />
+            <meta property="og:image:type" content={`image/${ogImageExt}`} />
           </>
         )}
 
@@ -108,7 +115,29 @@ export default (() => {
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
 
-        {css.map((resource) => CSSResourceToStyleElement(resource, true))}
+        {css.map((resource) => {
+          const isExternalKatexCss =
+            !(resource.inline ?? false) && /katex.*\.css$/i.test(resource.content)
+          if (isExternalKatexCss && !pageHasMath) {
+            return (
+              <>
+                <link
+                  key={resource.content}
+                  href={resource.content}
+                  rel="stylesheet"
+                  type="text/css"
+                  media="print"
+                  data-katex-async="true"
+                  data-persist={true}
+                />
+                <noscript>
+                  <link href={resource.content} rel="stylesheet" type="text/css" />
+                </noscript>
+              </>
+            )
+          }
+          return CSSResourceToStyleElement(resource, true)
+        })}
         {js
           .filter((resource) => resource.loadTime === "beforeDOMReady")
           .map((res) => JSResourceToScriptElement(res, true))}

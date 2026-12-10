@@ -75,15 +75,15 @@ tags:
 
 ## 应力应变的简化模型
 
-为便于理论解析与工程计算，常将实测单轴应力-应变曲线抽象为以下几类简化本构模型（设弹性模量为 $E$，屈服应力为 $\sigma_{s}$，切线模量为 $E_{t}$）：
+为便于理论解析与工程计算，常将单轴拉伸（$\varepsilon \ge 0$，受压侧对称）的实测应力-应变曲线抽象为以下几类简化本构模型（设弹性模量为 $E$，屈服应力为 $\sigma_{s}$，屈服应变为 $\varepsilon_{s} = \sigma_{s} / E$，强化段切线模量为 $E_{t}$）：
 
 ### 理想弹塑性模型（强化率较低的材料）
 
-忽略屈服后的应变强化效应，屈服前为线弹性，达到屈服极限 $\sigma_{s}$ 后应力保持不变而应变可无限增大：
+忽略屈服后的应变强化效应，屈服前为线弹性，达到屈服极限 $\sigma_{s}$ 后应力保持不变而应变可继续增大：
 
 $$
 \sigma = \begin{cases}
-E\varepsilon, & |\varepsilon| \le \varepsilon_{s} \\
+E\varepsilon, & 0 \le \varepsilon \le \varepsilon_{s} \\
 \sigma_{s}, & \varepsilon > \varepsilon_{s}
 \end{cases}
 $$
@@ -100,7 +100,7 @@ $$
 
 $$
 \sigma = \begin{cases}
-E\varepsilon, & \varepsilon \le \varepsilon_{s} \\
+E\varepsilon, & 0 \le \varepsilon \le \varepsilon_{s} \\
 \sigma_{s} + E_{t}(\varepsilon - \varepsilon_{s}), & \varepsilon > \varepsilon_{s}
 \end{cases}
 $$
@@ -118,6 +118,16 @@ $$
 $$
 
 其中 $K$ 为强度系数，$n$ 为应变硬化指数。该模型的缺点是在原点处斜率 $\mathrm{d}\sigma/\mathrm{d}\varepsilon \to \infty$，初始弹性段拟合效果不佳（实际使用中常改为仅在塑性段采用幂次强化，或采用 Ramberg-Osgood 模型）。
+
+### 常见简化模型对比
+
+| 简化模型 | 弹性变形 | 塑性强化 | 典型适用场景 |
+| :--- | :--- | :--- | :--- |
+| 理想弹塑性 | 考虑 | 忽略（$E_{t}=0$） | 低碳钢等有明显屈服平台的常规弹塑性分析 |
+| 理想刚塑性 | 忽略（$E \to \infty$） | 忽略（$E_{t}=0$） | 结构塑性极限分析、大塑性变形估算 |
+| 线性强化弹塑性 | 考虑 | 线性强化（$E_{t}>0$） | 铝合金、高强钢等具有明显强化的构件分析 |
+| 线性强化刚塑性 | 忽略 | 线性强化 | 大塑性变形且强化效应显著的成形估算 |
+| 幂次强化（Hollomon） | 合并拟合 | 非线性强化 | 金属单调大变形曲线的经验拟合 |
 
 ### 一般加载规律
 

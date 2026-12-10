@@ -445,3 +445,275 @@ article p > img + em {
   margin-top: 0;
   padding-top: 0;
 }
+
+// Collapsible article TOC on mobile screens.
+details.mobile-toc {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  background-color: var(--highlight);
+}
+
+details.mobile-toc > summary.mobile-toc-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: $semiBoldWeight;
+  font-size: 0.92rem;
+  color: var(--dark);
+  list-style: none;
+}
+
+details.mobile-toc > summary.mobile-toc-summary::-webkit-details-marker {
+  display: none;
+}
+
+details.mobile-toc > summary.mobile-toc-summary::marker {
+  content: "";
+}
+
+details.mobile-toc > summary.mobile-toc-summary .fold {
+  transition: transform 0.2s ease;
+  opacity: 0.75;
+}
+
+details.mobile-toc:not([open]) > summary.mobile-toc-summary .fold {
+  transform: rotateZ(-90deg);
+}
+
+details.mobile-toc > ul.mobile-toc-list {
+  list-style: none;
+  margin: 0.5rem 0 0.15rem;
+  padding: 0.4rem 0 0;
+  border-top: 1px solid var(--lightgray);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+}
+
+details.mobile-toc > ul.mobile-toc-list > li.depth-1 {
+  padding-left: 0.9rem;
+}
+
+details.mobile-toc > ul.mobile-toc-list > li.depth-2 {
+  padding-left: 1.8rem;
+}
+
+details.mobile-toc > ul.mobile-toc-list a {
+  color: var(--darkgray);
+  font-weight: normal;
+  background-color: transparent;
+}
+
+// Lightweight article image lightbox.
+article img[data-lightbox="true"] {
+  cursor: zoom-in;
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+.image-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background-color: rgba(15, 17, 21, 0.84);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.image-lightbox-overlay[hidden] {
+  display: none;
+}
+
+.image-lightbox-overlay.is-open {
+  opacity: 1;
+}
+
+.image-lightbox-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min(92vw, 1200px);
+  max-height: 90vh;
+  margin: 0;
+}
+
+.image-lightbox-img {
+  max-width: 100%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  background-color: var(--light);
+  cursor: zoom-out;
+}
+
+.image-lightbox-caption {
+  margin-top: 0.75rem;
+  color: #ebebec;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+  max-width: 72ch;
+}
+
+.image-lightbox-close {
+  position: fixed;
+  top: 1rem;
+  right: 1.25rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background-color: rgba(22, 22, 24, 0.75);
+  color: #f5f5f5;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    transform: scale(1.06);
+  }
+}
+
+// Subtle floating back-to-top button.
+button.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.75rem;
+  z-index: 900;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  color: var(--darkgray);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, color 0.15s ease, border-color 0.15s ease;
+
+  &.is-visible {
+    opacity: 0.92;
+    transform: translateY(0);
+  }
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    color: var(--secondary);
+    border-color: var(--secondary);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+@media all and ($mobile) {
+  button.back-to-top {
+    right: 1rem;
+    bottom: 1.25rem;
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+}
+
+// Clean print / PDF export layout for CV, Projects, Awards, and technical notes.
+@media print {
+  :root,
+  html[saved-theme="dark"] {
+    --light: #ffffff;
+    --lightgray: #d8d8d8;
+    --gray: #666666;
+    --darkgray: #222222;
+    --dark: #000000;
+    --secondary: #1a3a52;
+    --highlight: #f6f6f6;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt;
+    line-height: 1.6;
+  }
+
+  .sidebar.left,
+  .sidebar.right,
+  footer,
+  .page-footer,
+  .twikoo-comments,
+  .recent-notes-mobile,
+  details.mobile-toc,
+  button.back-to-top,
+  .image-lightbox-overlay,
+  .clipboard-button,
+  .breadcrumb-container,
+  article a[role="anchor"] {
+    display: none !important;
+  }
+
+  #quartz-root,
+  #quartz-body,
+  #quartz-body .center {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .center > hr {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  figure,
+  table,
+  pre,
+  blockquote,
+  .callout {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+    word-break: break-word;
+    border: 1px solid #d8d8d8;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: underline;
+  }
+}

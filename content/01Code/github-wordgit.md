@@ -34,14 +34,14 @@ WordGit 为 Word 和 WPS 文字的 `.docx` 稿件提供 Git 版本管理。你�
       查看批注和修订，按类型筛选，点击记录跳转到正文。
     </td>
     <td width="31%" align="center" valign="middle">
-      <a href="https://github.com/QTH1225/WordGit/blob/main/docs/assets/review-pane.png"><img src="https://raw.githubusercontent.com/QTH1225/WordGit/main/docs/assets/review-pane.png" alt="WordGit 批注与修订" width="100%"></a>
+      <a href="https://github.com/QTH1225/WordGit/blob/main/docs/assets/review-pane.png"><img src="https://cdn.jsdelivr.net/gh/QTH1225/WordGit@main/docs/assets/review-pane.png" alt="WordGit 批注与修订" width="100%"></a>
     </td>
     <td width="19%" align="left" valign="middle">
       <strong>提&#8288;交&#8288;图&#8288;与&#8288;远&#8288;程&#8288;协&#8288;作</strong><br>
       查看分支、提交记录和同步状态，可预览旧版或对比当前稿。
     </td>
     <td width="31%" align="center" valign="middle">
-      <a href="https://github.com/QTH1225/WordGit/blob/main/docs/assets/commit-graph.png"><img src="https://raw.githubusercontent.com/QTH1225/WordGit/main/docs/assets/commit-graph.png" alt="WordGit 提交图与远程协作" width="100%"></a>
+      <a href="https://github.com/QTH1225/WordGit/blob/main/docs/assets/commit-graph.png"><img src="https://cdn.jsdelivr.net/gh/QTH1225/WordGit@main/docs/assets/commit-graph.png" alt="WordGit 提交图与远程协作" width="100%"></a>
     </td>
   </tr>
   <tr>
@@ -50,14 +50,14 @@ WordGit 为 Word 和 WPS 文字的 `.docx` 稿件提供 Git 版本管理。你�
       填写提交标题和可选说明，保存当前稿的一个版本。
     </td>
     <td width="31%" align="center" valign="middle">
-      <a href="https://github.com/QTH1225/WordGit/blob/main/docs/assets/commit-dialog.png"><img src="https://raw.githubusercontent.com/QTH1225/WordGit/main/docs/assets/commit-dialog.png" alt="WordGit 提交版本" width="100%"></a>
+      <a href="https://github.com/QTH1225/WordGit/blob/main/docs/assets/commit-dialog.png"><img src="https://cdn.jsdelivr.net/gh/QTH1225/WordGit@main/docs/assets/commit-dialog.png" alt="WordGit 提交版本" width="100%"></a>
     </td>
     <td width="19%" align="left" valign="middle">
       <strong>新&#8288;建&#8288;分&#8288;支</strong><br>
       从提交图选择起始版本，再创建分支。
     </td>
     <td width="31%" align="center" valign="middle">
-      <a href="https://github.com/QTH1225/WordGit/blob/main/docs/assets/create-branch-dialog.png"><img src="https://raw.githubusercontent.com/QTH1225/WordGit/main/docs/assets/create-branch-dialog.png" alt="WordGit 新建分支" width="100%"></a>
+      <a href="https://github.com/QTH1225/WordGit/blob/main/docs/assets/create-branch-dialog.png"><img src="https://cdn.jsdelivr.net/gh/QTH1225/WordGit@main/docs/assets/create-branch-dialog.png" alt="WordGit 新建分支" width="100%"></a>
     </td>
   </tr>
   <tr>
@@ -66,14 +66,14 @@ WordGit 为 Word 和 WPS 文字的 `.docx` 稿件提供 Git 版本管理。你�
       选定返稿文件和送审版本，生成修订合并稿。
     </td>
     <td width="31%" align="center" valign="middle">
-      <a href="https://github.com/QTH1225/WordGit/blob/main/docs/assets/review-merge-dialog.png"><img src="https://raw.githubusercontent.com/QTH1225/WordGit/main/docs/assets/review-merge-dialog.png" alt="WordGit 返稿合并" width="100%"></a>
+      <a href="https://github.com/QTH1225/WordGit/blob/main/docs/assets/review-merge-dialog.png"><img src="https://cdn.jsdelivr.net/gh/QTH1225/WordGit@main/docs/assets/review-merge-dialog.png" alt="WordGit 返稿合并" width="100%"></a>
     </td>
     <td width="19%" align="left" valign="middle">
       <strong>关&#8288;联&nbsp;GitHub&nbsp;仓&#8288;库</strong><br>
       填写仓库地址和远程分支，连接协作仓库。
     </td>
     <td width="31%" align="center" valign="middle">
-      <a href="https://github.com/QTH1225/WordGit/blob/main/docs/assets/link-repository-dialog.png"><img src="https://raw.githubusercontent.com/QTH1225/WordGit/main/docs/assets/link-repository-dialog.png" alt="WordGit 关联 GitHub 仓库" width="100%"></a>
+      <a href="https://github.com/QTH1225/WordGit/blob/main/docs/assets/link-repository-dialog.png"><img src="https://cdn.jsdelivr.net/gh/QTH1225/WordGit@main/docs/assets/link-repository-dialog.png" alt="WordGit 关联 GitHub 仓库" width="100%"></a>
     </td>
   </tr>
 </table>

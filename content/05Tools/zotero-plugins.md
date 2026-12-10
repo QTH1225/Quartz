@@ -73,11 +73,9 @@ Zotero 7 从旧版 XUL 架构升级为现代架构并支持 64 位版本，打�
 2. **私有文献库（Obsidian + ZotLit）**：通过 ZotLit 模板把文献元数据与摘录同步到仓库内被构建忽略的私有文献目录，用来随时检索和建立双链，不直接对外公开；
 3. **公开沉淀（博客 Research）**：围绕具体研究问题把多篇文献的对比、机理或试验方法重新消化整理后，再写进 [[02Research/index|研究与文献]] 公开分享。
 
-<!-- 后续可补充：1) 我的 ZotLit 模板字段说明；2) Zotero 与 Word / LaTeX（BibTeX）引用导出实操截图 -->
-
 ## 相关笔记
 
 - [[pc-software|PC 软件推荐]]
 - [[obsidian-mizuki|Obsidian×Mizuki 博客发布流程]]
-- [[word-layout|Word 的排版艺术]]
-- [[citespace-notes|文献计量 1｜CiteSpace 使用]]
+- [[github-wordgit|WordGit：Word / WPS 的 Git 版本控制与返稿合并插件]]
+- [[github-latex-in-icm-mcm|美赛 LaTeX 模板]]

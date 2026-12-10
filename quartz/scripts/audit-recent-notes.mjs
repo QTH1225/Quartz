@@ -16,6 +16,13 @@ function hasClass(node, name) {
 for (const page of await globby("**/*.html", { cwd: root })) {
   if (page.endsWith("404.html")) continue
   const nodes = elements(fromHtml(fs.readFileSync(path.join(root, page), "utf8")))
+  const isRedirect = nodes.some(
+    (node) =>
+      node.tagName === "meta" &&
+      String(node.properties.httpEquiv ?? "").toLowerCase() === "refresh" &&
+      /^0;\s*url=/i.test(node.properties.content ?? ""),
+  )
+  if (isRedirect) continue
   const sidebar = nodes.find((n) => hasClass(n, "sidebar") && hasClass(n, "left"))
   const footer = nodes.find((n) => hasClass(n, "page-footer"))
   const desktop = sidebar && elements(sidebar).filter((n) => hasClass(n, "recent-notes"))

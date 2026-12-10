@@ -16,10 +16,17 @@ configuration:
     - Template
     - Templates
     - .obsidian
+    - .pandoc
     - "**/*.base"
     - 03Notes/文献精读
     - 03Notes/Literature
     - 02Research/Literature
+    # Draft-only or unreferenced attachments (remove an entry when its note is published)
+    - Attachments/00Aboutme/Li 2025.pdf
+    - Attachments/00Aboutme/Yin 2022.pdf
+    - Attachments/00Aboutme/毕业设计.pdf
+    - Attachments/00Aboutme/图纸.pdf
+    - Attachments/01Code/Harness Engineering 全景解读与程序员心理认知准备.pdf
   theme:
     fontOrigin: local
     cdnCaching: false
@@ -203,7 +210,7 @@ plugins:
         centerForce: 0.25
         linkDistance: 45
         fontSize: 0.65
-        opacityScale: 1
+        opacityScale: 1.25
         showTags: false
         focusOnHover: true
         enableRadial: false
@@ -211,12 +218,12 @@ plugins:
         drag: true
         zoom: true
         depth: -1
-        scale: 0.9
-        repelForce: 0.8
-        centerForce: 0.25
-        linkDistance: 45
+        scale: 0.95
+        repelForce: 1.0
+        centerForce: 0.2
+        linkDistance: 58
         fontSize: 0.65
-        opacityScale: 1
+        opacityScale: 1.4
         showTags: false
         focusOnHover: true
         enableRadial: true

@@ -108,6 +108,12 @@ for (const [directory, output, base, locale] of [["content", outputRoot, baseUrl
       (output !== outputRoot || !file.startsWith(path.join(outputRoot, "en") + path.sep)),
   )) {
     const html = fs.readFileSync(page, "utf8")
+    if (
+      /<meta\b[^>]*http-equiv=["']refresh["'][^>]*content=["']0;\s*url=/i.test(html) ||
+      /<meta\b[^>]*content=["']0;\s*url=[^"']*["'][^>]*http-equiv=["']refresh["']/i.test(html)
+    ) {
+      continue
+    }
     if (!html.includes(`type="application/rss+xml"`) || !html.includes(`href="${feedPath}"`)) {
       errors.push(`${page}：缺少当前语言的 RSS 自动发现链接`)
     }
