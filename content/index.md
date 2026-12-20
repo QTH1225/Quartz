@@ -27,7 +27,7 @@ description: 秦天浩（Yana）的个人数字花园，记录结构工程与新
 
 如果你是第一次来到这里，可以从下面几篇内容开始浏览：
 
-- **开源项目**：[[github-wordgit|WordGit]]、[[github-latex-in-icm-mcm|美赛 LaTeX 模板]]、[[github-cvblog|CVBlog]]
+- **开源项目**：[[github-wordgit|WordGit]]、[[github-wordtex|WordTeX]]、[[github-latex-in-icm-mcm|美赛 LaTeX 模板]]、[[github-cvblog|CVBlog]]
 - **研究与工程**：[[plasticity-2|张量分析初步]]、[[shear-wall-layout|剪力墙布置要求]]、[[rcc-air-content|碾压混凝土含气量测定]]
 - **方法与工具**：[[Ask Questions|提问的艺术]]、[[matlab-linux|Linux 安装 MATLAB]]、[[pc-software|PC 软件推荐]]
 - **随笔与故事**：[[23-birthday|23 岁随笔]]、[[treasure-in-the-tomb|墓中珍宝]]、[[weisheng-holds-the-bridge-pillar|尾生抱树]]

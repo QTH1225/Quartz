@@ -12,7 +12,7 @@ tags:
   - WPS
 ---
 
-[GitHub 仓库](https://github.com/QTH1225/WordGit) · [在线文档](https://qth1225.github.io/WordGit/) · [原始 README](https://github.com/QTH1225/WordGit/blob/main/README.md) · [WPS 安装说明](https://github.com/QTH1225/WordGit/blob/main/docs/WPS.md)
+[GitHub 仓库](https://github.com/QTH1225/WordGit) · [在线文档](https://wordgit.cn/) · [原始 README](https://github.com/QTH1225/WordGit/blob/main/README.md) · [WPS 安装说明](https://github.com/QTH1225/WordGit/blob/main/docs/WPS.md)
 
 [![Stars](https://img.shields.io/github/stars/QTH1225/WordGit?style=flat-square&color=f59e0b)](https://github.com/QTH1225/WordGit) [![Downloads](https://img.shields.io/github/downloads/QTH1225/WordGit/total?style=flat-square&color=2ea44f)](https://github.com/QTH1225/WordGit/releases)
 
